@@ -1,1 +1,2938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Ray Arch Academy Chennai | #1 NATA Coaching & Architecture Training</title>
+<meta name="description" content="Ray Arch Academy — Chennai's top-rated NATA coaching institute in Tambaram. Expert preparation for NATA 2026, architecture entrance exams, and professional software training.">
+<meta name="keywords" content="NATA coaching Chennai, NATA coaching Tambaram, best NATA coaching Chennai, architecture entrance coaching Chennai, NATA 2026 preparation, AutoCAD training Chennai, Revit BIM training Chennai, Ray Arch Academy">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://raynata.in/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
+<style>
+:root{
+  /* Sage Green & Muted Olive Palette */
+  --paper:    #f4f6f4;
+  --paper-2:  #eaecea;
+  --ink:      #1c201c;
+  --ink-60:   rgba(28,32,28,0.60);
+  --ink-40:   rgba(28,32,28,0.40);
+  --ink-20:   rgba(28,32,28,0.20);
+  --ink-08:   rgba(28,32,28,0.08);
+  --sage:     #6e886d;
+  --sage-dk:  #5b6b50;
+  --sage-lt:  #8da88c;
+  --t-soft:   rgba(110,136,109,0.15);
+  --t-pale:   rgba(110,136,109,0.08);
+  --rule:     rgba(28,32,28,0.11);
+  --green-ok: #4a7c59;
+  --red-err:  #c14040;
+  --f-d:      'Cormorant Garamond',Georgia,serif;
+  --f-b:      'Jost',system-ui,sans-serif;
+  --ease:     cubic-bezier(0.25,0.46,0.45,0.94);
+  --eout:     cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:17px;scroll-behavior:smooth;}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--f-b);
+  font-weight:400;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  /* Minimal Pencil Cursor global */
+  cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231c201c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z'/%3E%3C/svg%3E") 2 22, auto;
+}
+::selection{background:var(--sage);color:#fff;}
+
+/* Pencil hover states */
+a, button, [onclick], .gchip, .tcard2, .stool, .cswatch, input[type=range], input[type=color], .faq-q, .prog-h, .pro-tool, .pro-swatch, .pro-slider-thumb {
+  cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%236e886d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z'/%3E%3C/svg%3E") 2 22, pointer !important;
+}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9990;background:var(--paper);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;transition:opacity .9s var(--ease);}
+#loader.gone{opacity:0;pointer-events:none;}
+.ld-w{font-family:var(--f-d);font-size:clamp(1.5rem,4vw,2.6rem);font-weight:400;letter-spacing:.35em;text-transform:uppercase;display:flex;overflow:hidden;}
+.ld-w span{display:inline-block;transform:translateY(110%);animation:liftUp .85s var(--eout) forwards;}
+.ld-bar{width:0;height:1px;background:var(--sage);animation:barGrow 1.4s var(--eout) forwards .4s;}
+.ld-sub{font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-40);opacity:0;animation:fadeIn 1s ease forwards 1s;}
+@keyframes liftUp{to{transform:translateY(0);}}
+@keyframes barGrow{to{width:280px;}}
+@keyframes fadeIn{to{opacity:1;}}
+
+/* URGENCY BANNER */
+#urgencyBanner{background:var(--sage);color:#fff;text-align:center;padding:10px 20px;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;position:relative;z-index:1001;}
+#urgencyBanner span{font-style:italic;font-family:var(--f-d);font-size:.95rem;letter-spacing:.05em;text-transform:none;font-weight:600;}
+#urgencyBanner a{color:#fff;text-decoration:underline;margin-left:12px;white-space:nowrap;}
+.ub-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.6);font-size:.85rem;padding:4px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:66px;padding:0 clamp(24px,5vw,72px);display:flex;align-items:center;justify-content:space-between;background:rgba(244,246,244,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--rule);transition:top .3s var(--ease);}
+nav.shifted{top:40px;}
+.nav-logo{font-family:var(--f-d);font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--sage);transition:width .35s var(--eout);}
+.nav-links a:hover{color:var(--sage);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);border:1.5px solid var(--sage);padding:8px 20px;text-decoration:none;transition:all .3s;white-space:nowrap;}
+.nav-cta:hover{background:var(--sage);color:#fff;}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.ham span{display:block;width:22px;height:1.5px;background:var(--ink);transition:all .35s var(--ease);}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(4px,5px);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px);}
+.mob-nav{display:none;position:fixed;inset:0;top:66px;background:var(--paper);z-index:999;flex-direction:column;justify-content:center;align-items:center;gap:32px;}
+.mob-nav.open{display:flex;}
+.mob-nav a{font-family:var(--f-d);font-size:clamp(1.8rem,7vw,2.8rem);font-weight:400;color:var(--ink);text-decoration:none;transition:color .25s;}
+.mob-nav a:hover{color:var(--sage);}
+
+/* FLOATING CTA */
+#floatCta{position:fixed;bottom:32px;right:32px;z-index:8000;display:flex;align-items:center;gap:12px;padding:14px 26px;background:var(--sage);color:#fff;font-family:var(--f-b);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 32px rgba(110,136,109,0.40);transition:transform .35s var(--eout),box-shadow .35s,opacity .5s;animation:floatPop .8s var(--eout) forwards 3.5s, floatPulse 2.5s ease-in-out 4.5s 2;opacity:0;}
+@keyframes floatPop{0%{opacity:0;transform:translateY(20px) scale(.92);}100%{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes floatPulse{0%,100%{box-shadow:0 8px 32px rgba(110,136,109,0.40);}50%{box-shadow:0 12px 48px rgba(110,136,109,0.70),0 0 0 8px rgba(110,136,109,0.12);}}
+#floatCta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 44px rgba(110,136,109,0.55);}
+#floatCta svg{width:18px;height:18px;fill:#fff;flex-shrink:0;}
+#floatClose{position:fixed;bottom:70px;right:32px;z-index:8001;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);border:none;font-size:.7rem;display:none;align-items:center;justify-content:center;opacity:.5;transition:opacity .3s;}
+#floatClose.show{display:flex;}
+#floatClose:hover{opacity:1;}
+
+/* REVEAL */
+[data-r]{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--eout),transform 1.1s var(--eout);}
+[data-r].in{opacity:1;transform:none;}
+[data-r][data-d="1"]{transition-delay:.13s;}
+[data-r][data-d="2"]{transition-delay:.26s;}
+[data-r][data-d="3"]{transition-delay:.39s;}
+[data-r][data-d="4"]{transition-delay:.52s;}
+
+/* SHARED */
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(24px,5vw,72px);}
+.sec{padding:clamp(88px,12vw,160px) 0;}
+.rl{height:1px;background:var(--rule);}
+.label{font-size:.7rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:22px;}
+.display{font-family:var(--f-d);font-size:clamp(3rem,5.5vw,5.8rem);font-weight:400;line-height:1.0;letter-spacing:-.015em;color:var(--ink);}
+.display em{font-style:italic;color:var(--sage);}
+.body-copy{font-size:1.05rem;font-weight:400;line-height:1.9;color:var(--ink-60);max-width:520px;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ══ HERO ══ */
+.hero{min-height:100vh;display:grid;grid-template-rows:1fr auto;padding-top:66px;position:relative;}
+.hero::before{content:'';position:absolute;left:clamp(24px,5vw,72px);top:66px;bottom:0;width:1px;background:var(--rule);}
+.hero-main{display:flex;flex-direction:column;justify-content:center;padding:clamp(60px,10vw,130px) clamp(24px,5vw,72px);padding-left:calc(clamp(24px,5vw,72px)+44px);max-width:960px;}
+.hero-kicker{font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-dk);background:var(--t-pale);padding:8px 16px;border-radius:50px;display:inline-flex;align-items:center;gap:12px;width:fit-content;margin-bottom:28px;}
+.hero-kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sage);}
+.hero-outcome-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px;}
+.hoc{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--t-soft);border:1px solid rgba(110,136,109,.2);font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-dk);}
+.hoc-check{width:14px;height:14px;border-radius:50%;background:var(--sage);display:inline-flex;align-items:center;justify-content:center;font-size:.5rem;color:#fff;flex-shrink:0;}
+.hero-h1{font-family:var(--f-d);font-size:clamp(4.2rem,10.5vw,11rem);font-weight:400;line-height:.92;letter-spacing:-.028em;color:var(--ink);margin-bottom:28px;}
+.hero-h1 .it{font-style:italic;}
+.hero-h1 .th{font-weight:300;color:var(--ink-40);}
+.hero-h1 .tc{color:var(--sage);}
+.hero-sub{font-size:1.1rem;font-weight:400;line-height:1.85;color:var(--ink-60);max-width:480px;margin-bottom:18px;}
+.hero-outcomes{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px;}
+.ho-item{display:flex;flex-direction:column;}
+.ho-n{font-family:var(--f-d);font-size:1.6rem;font-weight:600;color:var(--sage);line-height:1;}
+.ho-l{font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-40);margin-top:3px;}
+.hero-pricing-hint{display:inline-flex;align-items:center;gap:10px;margin-bottom:32px;padding:11px 18px;border:1px solid var(--rule);font-size:.82rem;font-weight:400;color:var(--ink-60);}
+.hero-pricing-hint strong{color:var(--ink);font-weight:500;}
+.pricing-dot{width:5px;height:5px;border-radius:50%;background:var(--ink-20);flex-shrink:0;}
+.hero-proof{display:flex;align-items:center;gap:18px;margin-bottom:36px;flex-wrap:wrap;}
+.hp-avatars{display:flex;}
+.hp-avatar{width:32px;height:32px;border-radius:50%;border:2px solid var(--paper);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:.9rem;font-weight:600;overflow:hidden;flex-shrink:0;}
+.hp-avatars .hp-avatar:first-child{margin-left:0;}
+.hp-avatar.fallback{background:var(--t-soft);color:var(--sage-dk);}
+.hp-text{font-size:.82rem;font-weight:400;color:var(--ink-60);}
+.hp-text strong{color:var(--ink);font-weight:500;}
+.stars{color:var(--sage);font-size:.75rem;letter-spacing:.08em;}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px;}
+.btn-fill{display:inline-block;padding:15px 38px;background:var(--sage);color:#fff;font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .35s var(--ease),transform .3s;}
+.btn-fill:hover{background:var(--sage-dk);transform:translateY(-2px);}
+.btn-fill.primary-hero{padding:16px 44px;font-size:.78rem;box-shadow:0 6px 28px rgba(110,136,109,.32);}
+.btn-line{font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-60);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:10px;}
+.btn-line::after{content:'↗';font-size:1rem;transition:transform .3s var(--ease);}
+.btn-line:hover{color:var(--ink);}
+.btn-line:hover::after{transform:translate(2px,-2px);}
+.cta-hint{font-size:.68rem;font-weight:500;letter-spacing:.1em;color:var(--ink-40);margin-bottom:20px;}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;}
+.chip{padding:10px 20px;border:1px solid var(--rule);font-size:.68rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-60);text-decoration:none;transition:all .3s;}
+.chip:hover{border-color:var(--sage);color:var(--sage);}
+.chip.active{background:var(--sage);color:#fff;border-color:var(--sage);}
+.hero-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);}
+.hb-item{padding:30px clamp(20px,3vw,48px);border-right:1px solid var(--rule);}
+.hb-item:last-child{border-right:none;}
+.hb-n{font-family:var(--f-d);font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:500;color:var(--ink);display:block;line-height:1;margin-bottom:7px;}
+.hb-l{font-size:.65rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-40);}
+
+/* ══ GALLERY ══ */
+.gallery-sec{background:var(--ink);overflow:hidden;}
+.gallery-head{text-align:center;padding:clamp(64px,8vw,100px) 0 48px;}
+.gallery-head .label{color:var(--sage-lt);font-size:.7rem;}
+.gallery-head h2{font-family:var(--f-d);font-size:clamp(2.2rem,4.5vw,4rem);font-weight:400;color:#f4f6f4;letter-spacing:-.02em;line-height:1.1;}
+.gallery-head h2 em{font-style:italic;color:var(--sage-lt);}
+.slideshow{position:relative;width:100%;height:clamp(320px,45vw,600px);overflow:hidden;}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;display:flex;align-items:stretch;}
+.slide.active{opacity:1;z-index:2;}
+.slide.prev{opacity:0;z-index:1;}
+.slide-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:1.2rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;}
+.slide-caption{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:clamp(20px,4vw,48px) clamp(24px,5vw,72px);background:linear-gradient(to top,rgba(28,32,28,.85),transparent);}
+.cap-label{font-size:.62rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--sage-lt);display:block;margin-bottom:10px;}
+.cap-text{font-family:var(--f-d);font-size:clamp(1.2rem,2.5vw,2rem);font-weight:400;color:#f4f6f4;letter-spacing:-.01em;}
+.slide-dots{display:flex;justify-content:center;align-items:center;gap:10px;padding:24px 0;}
+.sdot{width:28px;height:2px;background:rgba(244,246,244,.2);transition:background .3s,width .3s;border:none;}
+.sdot.on{width:48px;background:var(--sage);}
+.slide-arr{position:absolute;top:50%;z-index:6;transform:translateY(-50%);background:none;border:1px solid rgba(244,246,244,.25);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:rgba(244,246,244,.7);font-size:1.1rem;transition:border-color .3s,color .3s,background .3s;}
+.slide-arr:hover{border-color:var(--sage);color:#fff;background:rgba(110,136,109,.25);}
+.slide-arr.l{left:clamp(16px,3vw,48px);}
+.slide-arr.r{right:clamp(16px,3vw,48px);}
+.gallery-footer{padding:32px clamp(24px,5vw,72px) clamp(64px,8vw,100px);display:flex;justify-content:center;}
+.gallery-cta{font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,246,244,.5);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:10px;}
+.gallery-cta::after{content:'↗';transition:transform .3s var(--ease);}
+.gallery-cta:hover{color:var(--sage-lt);}
+.gallery-cta:hover::after{transform:translate(2px,-2px);}
+
+/* ══ SERVICES ══ */
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:76px;}
+.svc-row{display:grid;grid-template-columns:48px 1fr 32px;align-items:start;gap:36px;padding:42px 0;border-bottom:1px solid var(--rule);position:relative;cursor:default;}
+.svc-row:first-of-type{border-top:1px solid var(--rule);}
+.svc-row::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:1px;background:var(--sage);transition:width .6s var(--eout);}
+.svc-row:hover::after{width:100%;}
+.svc-n{font-family:var(--f-d);font-size:.9rem;font-weight:600;color:var(--ink-40);padding-top:6px;}
+.svc-name{font-family:var(--f-d);font-size:clamp(1.6rem,3.2vw,2.8rem);font-weight:500;color:var(--ink);letter-spacing:-.01em;margin-bottom:11px;transition:color .3s;}
+.svc-row:hover .svc-name{color:var(--sage);}
+.svc-desc{font-size:.95rem;font-weight:400;line-height:1.8;color:var(--ink-60);max-width:490px;}
+.svc-arr{font-size:1.2rem;color:var(--ink-40);padding-top:6px;transition:transform .4s var(--eout),color .3s;}
+.svc-row:hover .svc-arr{transform:translate(3px,-3px);color:var(--sage);}
+
+/* ══ PREDICTOR ══ */
+.predictor-sec{background:var(--ink);padding:clamp(80px,10vw,140px) 0;}
+.predictor-inner{display:grid;grid-template-columns:1fr 1.1fr;gap:92px;align-items:start;}
+.pred-label{font-size:.7rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-lt);display:block;margin-bottom:22px;}
+.pred-title{font-family:var(--f-d);font-size:clamp(2.4rem,4.5vw,4.2rem);font-weight:400;line-height:1.05;letter-spacing:-.02em;color:#f4f6f4;margin-bottom:28px;}
+.pred-title em{font-style:italic;color:var(--sage-lt);}
+.pred-body{font-size:1rem;font-weight:400;line-height:1.85;color:rgba(244,246,244,.6);max-width:400px;margin-bottom:36px;}
+.pred-promise{display:flex;flex-direction:column;gap:12px;}
+.pp-item{display:flex;align-items:center;gap:14px;font-size:.88rem;font-weight:400;color:rgba(244,246,244,.7);}
+.pp-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);flex-shrink:0;}
+.pred-form{background:rgba(244,246,244,.04);border:1px solid rgba(244,246,244,.1);padding:clamp(28px,4vw,48px);}
+.pf-step{display:none;}
+.pf-step.active{display:block;}
+.pf-q{font-family:var(--f-d);font-size:1.3rem;font-weight:500;color:#f4f6f4;line-height:1.4;margin-bottom:24px;}
+.pf-opts{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
+.pf-opt{border:1px solid rgba(244,246,244,.15);padding:13px 18px;display:flex;align-items:center;gap:14px;font-size:.92rem;font-weight:400;color:rgba(244,246,244,.8);background:transparent;text-align:left;width:100%;transition:all .25s;}
+.pf-opt:hover,.pf-opt.sel{border-color:var(--sage-lt);background:rgba(110,136,109,.12);color:#f4f6f4;}
+.pf-opt-l{width:22px;height:22px;border:1px solid rgba(244,246,244,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;transition:all .25s;}
+.pf-opt.sel .pf-opt-l{background:var(--sage);border-color:var(--sage);color:#fff;}
+.pf-progress{height:1px;background:rgba(244,246,244,.08);margin-bottom:32px;}
+.pf-prog-fill{height:100%;background:var(--sage);transition:width .5s var(--eout);}
+.pf-step-label{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(244,246,244,.4);margin-bottom:22px;display:block;}
+.pf-input{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(244,246,244,.2);padding:12px 0;font-size:1rem;font-weight:400;color:#f4f6f4;font-family:var(--f-b);outline:none;transition:border-color .3s;margin-bottom:6px;}
+.pf-input:focus{border-color:var(--sage);}
+.pf-input::placeholder{color:rgba(244,246,244,.3);}
+.pf-hint{font-size:.72rem;color:rgba(244,246,244,.3);margin-bottom:24px;}
+.btn-pred{width:100%;padding:15px;background:var(--sage);color:#fff;border:none;font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,transform .3s;}
+.btn-pred:hover{background:var(--sage-dk);transform:translateY(-1px);}
+.pf-result{text-align:center;padding:10px 0;}
+.pfr-score{font-family:var(--f-d);font-size:4.5rem;font-weight:400;color:var(--sage-lt);line-height:1;display:block;margin-bottom:8px;}
+.pfr-range{font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,246,244,.5);margin-bottom:22px;}
+.pfr-msg{font-family:var(--f-d);font-size:1.2rem;font-weight:500;color:#f4f6f4;line-height:1.4;margin-bottom:24px;}
+.pfr-program{font-size:.82rem;font-weight:400;color:rgba(244,246,244,.7);padding:12px 16px;border:1px solid rgba(110,136,109,.3);background:rgba(110,136,109,.08);margin-bottom:24px;}
+.pfr-program strong{color:var(--sage-lt);font-weight:500;}
+.btn-wa-pred{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px;background:var(--sage);color:#fff;text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background .3s;}
+.btn-wa-pred:hover{background:var(--sage-dk);}
+.btn-wa-pred svg{width:18px;height:18px;fill:#fff;}
+
+/* ══ RESULTS ══ */
+.results-sec{background:var(--paper-2);}
+.results-head{margin-bottom:68px;}
+.results-ticker{display:flex;gap:0;overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:68px;position:relative;}
+.results-ticker::before,.results-ticker::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;}
+.results-ticker::before{left:0;background:linear-gradient(to right,var(--paper-2),transparent);}
+.results-ticker::after{right:0;background:linear-gradient(to left,var(--paper-2),transparent);}
+.ticker-track{display:flex;gap:0;animation:tickerScroll 32s linear infinite;white-space:nowrap;}
+@keyframes tickerScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.tk-item{padding:18px 44px;border-right:1px solid var(--rule);display:flex;flex-direction:column;flex-shrink:0;}
+.tk-college{font-family:var(--f-d);font-size:1.05rem;font-weight:600;color:var(--ink);}
+.tk-count{font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-dk);}
+.placements-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);}
+.plc{background:var(--paper-2);padding:36px;transition:background .4s;}
+.plc:hover{background:var(--paper);}
+.plc-year{font-size:.62rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--sage-dk);margin-bottom:10px;}
+.plc-name{font-family:var(--f-d);font-size:1.15rem;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.plc-college{font-size:.85rem;font-weight:400;color:var(--ink-60);}
+.plc-score{font-family:var(--f-d);font-size:1.6rem;font-weight:500;color:var(--sage);margin-top:16px;line-height:1;}
+.plc-score span{font-size:.7rem;font-family:var(--f-b);font-weight:400;color:var(--ink-40);letter-spacing:.15em;text-transform:uppercase;}
+
+/* ══ TESTIMONIALS ══ */
+.testi-sec{background:var(--paper);}
+.testi-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:76px;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);}
+.tcard{background:var(--paper);padding:36px;transition:background .4s;}
+.tcard:hover{background:var(--paper-2);}
+.tc-stars{color:var(--sage);font-size:.85rem;letter-spacing:.1em;margin-bottom:18px;}
+.tc-quote{font-family:var(--f-d);font-size:1.08rem;font-weight:500;line-height:1.6;color:var(--ink);margin-bottom:22px;font-style:italic;}
+.tc-meta{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:18px;}
+.tc-init{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:1.1rem;font-weight:600;flex-shrink:0;overflow:hidden;}
+.tc-init-inner{background:var(--t-soft);color:var(--sage-dk);}
+.tc-init img{width:100%;height:100%;object-fit:cover;display:block;}
+.tc-name{font-size:.88rem;font-weight:500;color:var(--ink);display:block;margin-bottom:2px;}
+.tc-detail{font-size:.72rem;font-weight:400;color:var(--sage-dk);letter-spacing:.1em;}
+.tcard.parent{grid-column:span 1;border-left:2px solid var(--sage);}
+
+/* ══ PARENTS ══ */
+.parents-sec{background:var(--ink);padding:clamp(80px,10vw,140px) 0;}
+.parents-inner{display:grid;grid-template-columns:1fr 1.1fr;gap:92px;align-items:start;}
+.parents-label{font-size:.7rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-lt);display:block;margin-bottom:22px;}
+.parents-title{font-family:var(--f-d);font-size:clamp(2.4rem,4.5vw,4.2rem);font-weight:400;line-height:1.05;letter-spacing:-.02em;color:#f4f6f4;margin-bottom:24px;}
+.parents-title em{font-style:italic;color:var(--sage-lt);}
+.parents-body{font-size:1rem;font-weight:400;line-height:1.85;color:rgba(244,246,244,.65);max-width:400px;margin-bottom:36px;}
+.parents-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(244,246,244,.08);}
+.pg-item{background:rgba(244,246,244,.03);padding:28px;transition:background .3s;}
+.pg-item:hover{background:rgba(244,246,244,.06);}
+.pg-icon{font-size:1.1rem;display:block;margin-bottom:14px;opacity:.7;}
+.pg-title{font-family:var(--f-d);font-size:1.1rem;font-weight:500;color:#f4f6f4;margin-bottom:8px;letter-spacing:-.01em;}
+.pg-body{font-size:.88rem;font-weight:400;line-height:1.75;color:rgba(244,246,244,.55);}
+.parents-cta-row{margin-top:36px;display:flex;flex-direction:column;gap:14px;}
+.btn-parents-wa{display:inline-flex;align-items:center;gap:12px;padding:14px 28px;background:var(--sage);color:#fff;text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;align-self:flex-start;transition:background .3s;}
+.btn-parents-wa:hover{background:var(--sage-dk);}
+.btn-parents-wa svg{width:17px;height:17px;fill:#fff;}
+.parents-assurance{font-size:.78rem;font-weight:400;color:rgba(244,246,244,.45);font-style:italic;font-family:var(--f-d);}
+
+/* ══ FOUNDERS ══ */
+.about-bg{background:var(--paper-2);}
+.about-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:92px;}
+.about-q{font-family:var(--f-d);font-size:clamp(1.5rem,2.8vw,2.3rem);font-weight:400;line-height:1.45;color:var(--ink);font-style:italic;}
+.about-q span{color:var(--sage-dk);}
+.founders-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);}
+.founder{background:var(--paper-2);padding:48px;transition:background .4s;}
+.founder:hover{background:var(--paper);}
+.f-photo{width:100%;max-width:280px;aspect-ratio:1/1;border-radius:4px;overflow:hidden;margin-bottom:30px;border:1px solid var(--rule);}
+.f-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(10%);transition:filter .5s,transform .6s var(--eout);display:block;}
+.founder:hover .f-photo img{filter:grayscale(0%);transform:scale(1.03);}
+.f-init{width:100%;height:100%;background:var(--t-soft);display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:5rem;font-weight:400;color:var(--sage);}
+.f-name{font-family:var(--f-d);font-size:1.7rem;font-weight:600;color:var(--ink);margin-bottom:5px;letter-spacing:-.01em;}
+.f-role{font-size:.66rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--sage-dk);margin-bottom:20px;display:block;}
+.founder p{font-size:.95rem;font-weight:400;line-height:1.85;color:var(--ink-60);}
+.f-creds{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+.f-cred{font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--rule);color:var(--ink-40);}
+
+/* ══ NATA PROGRAMS ══ */
+.nata-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:92px;align-items:start;}
+.nata-list{margin-top:44px;display:flex;flex-direction:column;}
+.nata-item{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule);transition:padding-left .4s var(--eout);}
+.nata-item:hover{padding-left:8px;}
+.nata-dot{font-size:.6rem;color:var(--sage);flex-shrink:0;}
+.nata-item span{font-size:1rem;font-weight:400;color:var(--ink);line-height:1.5;}
+.prog-t{font-family:var(--f-d);font-size:1.3rem;font-weight:600;color:var(--ink);margin-bottom:22px;letter-spacing:-.01em;}
+.prog{border-bottom:1px solid var(--rule);overflow:hidden;}
+.prog:first-of-type{border-top:1px solid var(--rule);}
+.prog-h{display:flex;justify-content:space-between;align-items:center;padding:20px 0;transition:padding-left .35s var(--eout);}
+.prog-h:hover{padding-left:6px;}
+.prog-h h4{font-family:var(--f-d);font-size:1.15rem;font-weight:600;color:var(--ink);}
+.prog-r{display:flex;align-items:center;gap:14px;}
+.prog-dur{font-size:.64rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-dk);}
+.prog-tog{width:24px;height:24px;border:1px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--ink-40);transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s;}
+.prog-tog.open{transform:rotate(45deg);background:var(--sage);border-color:var(--sage);color:#fff;}
+.prog-b{max-height:0;overflow:hidden;transition:max-height .5s var(--eout),padding .35s;}
+.prog-b.open{max-height:200px;padding-bottom:20px;}
+.prog-b p{font-size:.93rem;font-weight:400;line-height:1.85;color:var(--ink-60);}
+.prog-price-row{display:flex;align-items:center;gap:14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);}
+.prog-price{font-family:var(--f-d);font-size:1.1rem;font-weight:600;color:var(--sage-dk);}
+.prog-emi{font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40);padding:4px 10px;border:1px solid var(--rule);}
+.prog-b .prog-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-dk);text-decoration:none;}
+.prog-b .prog-cta:hover{text-decoration:underline;}
+
+/* ══ SOFTWARE ══ */
+.sw-bg{background:var(--paper-2);}
+.sw-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:68px;}
+.sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);}
+.sw{background:var(--paper-2);padding:34px 28px;transition:background .4s;}
+.sw:hover{background:var(--paper);}
+.sw-code{font-family:var(--f-d);font-size:1.9rem;font-weight:400;color:var(--ink);display:block;margin-bottom:13px;line-height:1;}
+.sw h3{font-size:.88rem;font-weight:500;color:var(--ink);margin-bottom:8px;}
+.sw p{font-size:.82rem;font-weight:400;line-height:1.65;color:var(--ink-60);}
+
+/* ══ TIMELINE ══ */
+.tl-sec{background:var(--ink);padding:clamp(80px,10vw,140px) 0;}
+.tl-inner{display:grid;grid-template-columns:1fr 1.3fr;gap:88px;align-items:start;}
+.tl-lbl{font-size:.7rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-lt);display:block;margin-bottom:22px;}
+.tl-title{font-family:var(--f-d);font-size:clamp(2.4rem,4.5vw,4rem);font-weight:400;line-height:1.05;letter-spacing:-.02em;color:#f4f6f4;margin-bottom:20px;}
+.tl-title em{font-style:italic;color:var(--sage-lt);}
+.tl-body{font-size:1rem;font-weight:400;line-height:1.85;color:rgba(244,246,244,.55);margin-bottom:30px;max-width:400px;}
+.tl-steps{display:flex;flex-direction:column;gap:0;}
+.tls{display:grid;grid-template-columns:40px 1fr;gap:18px;position:relative;}
+.tls:not(:last-child)::before{content:'';position:absolute;left:19px;top:40px;bottom:-1px;width:1px;background:rgba(244,246,244,.09);}
+.tls-num{width:38px;height:38px;border:1px solid rgba(110,136,109,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:1rem;font-weight:500;color:var(--sage-lt);flex-shrink:0;margin-top:2px;}
+.tls-body{padding-bottom:28px;}
+.tls-month{font-size:.62rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-lt);margin-bottom:4px;}
+.tls-t{font-family:var(--f-d);font-size:1.08rem;font-weight:500;color:#f4f6f4;margin-bottom:4px;}
+.tls-d{font-size:.88rem;font-weight:400;color:rgba(244,246,244,.5);line-height:1.68;}
+
+/* ══ MOCK TEST ══ */
+.test-sec{background:var(--paper);}
+.test-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px;}
+.diff-row{display:flex;gap:0;border:1px solid var(--rule);align-self:flex-end;width:fit-content;margin-bottom:8px;}
+.diff-btn{padding:10px 24px;border:none;background:transparent;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-60);transition:all .3s;border-right:1px solid var(--rule);}
+.diff-btn:last-child{border-right:none;}
+.diff-btn.active{background:var(--sage);color:#fff;}
+.diff-btn:hover:not(.active){background:var(--t-pale);color:var(--sage);}
+.test-shell{border:1px solid var(--rule);overflow:hidden;}
+.test-topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 30px;border-bottom:1px solid var(--rule);background:var(--paper-2);}
+.test-title-sm{font-family:var(--f-d);font-size:1.05rem;font-weight:600;color:var(--ink);}
+.test-diff-badge{font-size:.62rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:4px 12px;background:var(--t-soft);color:var(--sage-dk);border:1px solid rgba(110,136,109,.2);}
+.test-timer{font-size:.75rem;font-weight:500;letter-spacing:.15em;color:var(--sage-dk);display:flex;align-items:center;gap:8px;}
+.test-timer::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--sage);animation:pulse 1.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.test-pb{height:2px;background:var(--ink-08);}
+.test-pf{height:100%;background:var(--sage);transition:width .5s var(--eout);width:0%;}
+.test-screen{display:none;padding:44px 34px 40px;}
+.test-screen.active{display:block;}
+.test-intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0;}
+.tsbox{border:1px solid var(--rule);padding:24px 18px;text-align:center;}
+.tsn{font-family:var(--f-d);font-size:2.1rem;font-weight:500;color:var(--sage);display:block;}
+.tsl{font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-40);}
+.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:10px;}
+.q-num{font-size:.65rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-40);}
+.q-cat{font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-dk);padding:5px 14px;background:var(--t-soft);border:1px solid rgba(110,136,109,.2);}
+.q-text{font-family:var(--f-d);font-size:1.5rem;font-weight:500;line-height:1.4;color:var(--ink);margin-bottom:34px;}
+.options{display:flex;flex-direction:column;gap:11px;}
+.opt{border:1px solid var(--rule);padding:15px 22px;display:flex;align-items:center;gap:16px;transition:all .25s;font-size:.97rem;font-weight:400;color:var(--ink);background:transparent;text-align:left;width:100%;}
+.opt:hover{border-color:var(--sage);background:var(--t-pale);}
+.opt.selected{border-color:var(--sage);background:var(--t-soft);color:var(--sage-dk);}
+.opt.correct{border-color:var(--green-ok);background:rgba(74,124,89,.08);color:var(--green-ok);}
+.opt.wrong{border-color:var(--red-err);background:rgba(193,64,64,.08);color:var(--red-err);}
+.opt-l{width:26px;height:26px;border:1px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:500;flex-shrink:0;transition:all .25s;}
+.opt.selected .opt-l{background:var(--sage);border-color:var(--sage);color:#fff;}
+.opt.correct .opt-l{background:var(--green-ok);border-color:var(--green-ok);color:#fff;}
+.opt.wrong .opt-l{background:var(--red-err);border-color:var(--red-err);color:#fff;}
+.q-nav{display:flex;align-items:center;justify-content:space-between;margin-top:34px;padding-top:26px;border-top:1px solid var(--rule);}
+.q-dots{display:flex;gap:7px;}
+.q-dot{width:7px;height:7px;border-radius:50%;background:var(--ink-08);transition:background .3s;}
+.q-dot.done{background:var(--sage);}
+.q-dot.active{background:var(--ink);}
+.btn-test{padding:12px 30px;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border:none;transition:all .3s;}
+.btn-test.primary{background:var(--sage);color:#fff;}
+.btn-test.primary:hover{background:var(--sage-dk);}
+.btn-test.secondary{background:transparent;color:var(--ink-60);border:1px solid var(--rule);}
+.btn-test.secondary:hover{color:var(--ink);border-color:var(--ink-40);}
+.btn-test:disabled{opacity:.3;pointer-events:none;}
+.res-ring-wrap{display:flex;justify-content:center;margin:32px 0 28px;}
+.res-ring{position:relative;width:150px;height:150px;}
+.res-ring svg{transform:rotate(-90deg);}
+.rtrack{fill:none;stroke:var(--ink-08);stroke-width:6;}
+.rfill{fill:none;stroke:var(--sage);stroke-width:6;stroke-dasharray:376;stroke-dashoffset:376;transition:stroke-dashoffset 1.5s var(--eout);stroke-linecap:round;}
+.res-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--f-d);font-size:2.4rem;font-weight:500;color:var(--ink);}
+.res-pct span{font-size:.95rem;color:var(--ink-40);}
+.res-msg{text-align:center;font-family:var(--f-d);font-size:1.4rem;font-weight:500;color:var(--ink);margin-bottom:8px;}
+.res-sub{text-align:center;font-size:.92rem;font-weight:400;color:var(--ink-60);margin-bottom:30px;}
+.res-bd{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:30px;}
+.rbi{background:var(--paper);padding:20px;text-align:center;}
+.rbn{font-family:var(--f-d);font-size:1.7rem;font-weight:500;color:var(--sage);display:block;}
+.rbl{font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-40);}
+.res-funnel{background:var(--paper-2);border:1px solid var(--rule);padding:28px;margin-bottom:28px;text-align:center;}
+.rf-title{font-family:var(--f-d);font-size:1.2rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.rf-sub{font-size:.88rem;font-weight:400;color:var(--ink-60);margin-bottom:20px;line-height:1.7;}
+.res-wa-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:var(--sage);color:#fff;text-decoration:none;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background .3s;}
+.res-wa-btn:hover{background:var(--sage-dk);}
+.res-wa-btn svg{width:16px;height:16px;fill:#fff;}
+.exp-block{margin-top:32px;border-top:1px solid var(--rule);padding-top:28px;}
+.exp-title{font-family:var(--f-d);font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:16px;}
+.exp-item{padding:14px 0;border-bottom:1px solid var(--rule);font-size:.9rem;font-weight:400;line-height:1.75;color:var(--ink-60);}
+.exp-item strong{color:var(--ink);font-weight:500;}
+.exp-item .exp-correct{color:var(--green-ok);}
+
+/* ══════════════════════════════════════════════════
+   PRO DRAWING STUDIO UI — APPLE PROCREATE VIBE
+══════════════════════════════════════════════════ */
+.draw-sec{background:var(--ink);}
+.draw-sec .label{color:var(--sage-lt);}
+.draw-sec .display{color:#f4f6f4;}
+.draw-sec .display em{color:var(--sage-lt);}
+.draw-sec .body-copy{color:rgba(244,246,244,.6);}
+.draw-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:48px;}
+
+/* Main Pro Board Container */
+.pro-board{
+  position:relative;
+  width:100%;
+  height:clamp(500px, 70vh, 800px);
+  background:#161a16; /* Deep dark slate/olive base */
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.7);
+  display:flex;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+/* Layered Canvases (Edge to Edge) */
+.pro-canvas-container{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  touch-action:none; /* Prevent scrolling while drawing */
+}
+.pro-canvas-container canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+#proGrid{z-index:2;pointer-events:none;}
+#proMain{z-index:3;}
+#proPreview{z-index:4;pointer-events:none;}
+
+/* Glassmorphism Floating Toolbars */
+.pro-ui{
+  position:relative;
+  z-index:10;
+  width:100%;
+  height:100%;
+  pointer-events:none; /* Let clicks pass through to canvas */
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+}
+
+/* Left Toolbar (Tools) */
+.pro-tools-panel{
+  pointer-events:auto;
+  background:rgba(28,32,28,0.65);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 8px;
+  gap:12px;
+  width:56px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.4);
+}
+.pro-tool{
+  width:40px;height:40px;border-radius:8px;
+  background:transparent;border:none;
+  color:rgba(255,255,255,0.4);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.pro-tool:hover{
+  color:rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.08);
+}
+.pro-tool.active{
+  color:#fff;
+  background:var(--sage);
+  box-shadow:0 4px 12px rgba(110,136,109,0.4);
+}
+.pro-tool svg{width:20px;height:20px;}
+.pro-divider{width:24px;height:1px;background:rgba(255,255,255,0.1);margin:4px 0;}
+
+/* Right Panel (Properties & Settings) */
+.pro-props-panel{
+  pointer-events:auto;
+  background:rgba(28,32,28,0.65);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  width:220px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.4);
+  overflow-y:auto;
+}
+/* Custom scrollbar for panel */
+.pro-props-panel::-webkit-scrollbar{width:4px;}
+.pro-props-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:4px;}
+
+.pro-prop-group{display:flex;flex-direction:column;gap:12px;}
+.pro-label{
+  font-size:.6rem;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,0.4);
+}
+
+/* Custom Sleek Sliders */
+.pro-slider-wrap{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(0,0,0,0.2);
+  padding:6px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+.pro-slider-wrap input[type=range] {
+  -webkit-appearance:none;
+  width:100%;background:transparent;height:16px;
+}
+.pro-slider-wrap input[type=range]:focus{outline:none;}
+.pro-slider-wrap input[type=range]::-webkit-slider-runnable-track{
+  width:100%;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;
+}
+.pro-slider-wrap input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;height:14px;width:14px;border-radius:50%;
+  background:var(--sage-lt);margin-top:-5.5px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.5);
+}
+.pro-slider-val{
+  font-family:'Courier New',monospace;font-size:.65rem;color:rgba(255,255,255,0.6);
+  min-width:28px;text-align:right;
+}
+
+/* Colors */
+.pro-color-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.pro-swatch{
+  width:100%;aspect-ratio:1;border-radius:50%;
+  border:2px solid transparent;
+  transition:transform .2s,border-color .2s;
+}
+.pro-swatch:hover{transform:scale(1.15);}
+.pro-swatch.active{border-color:#fff;transform:scale(1.1);}
+
+/* Grids & Templates (Pills) */
+.pro-pill-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.pro-pill{
+  padding:6px 10px;border-radius:6px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+  transition:all .2s;
+}
+.pro-pill:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.pro-pill.active{background:var(--sage);border-color:var(--sage);color:#fff;}
+
+/* Top status bar inside canvas area */
+.pro-status{
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);
+  background:rgba(28,32,28,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:6px 16px;border-radius:20px;border:1px solid rgba(255,255,255,0.08);
+  font-family:'Courier New',monospace;font-size:.6rem;color:rgba(255,255,255,0.4);
+  display:flex;gap:16px;pointer-events:auto;z-index:10;
+}
+
+.kb-strip{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;}
+.kb-item{display:flex;align-items:center;gap:6px;}
+.kbd{display:inline-block;padding:2px 7px;background:rgba(244,246,244,.06);border:1px solid rgba(244,246,244,.12);border-radius:2px;font-family:'Courier New',monospace;font-size:.6rem;color:rgba(244,246,244,.45);}
+.kb-item span{font-size:.62rem;color:rgba(244,246,244,.35);letter-spacing:.06em;}
+
+@media(max-width:960px){
+  .draw-head{grid-template-columns:1fr;gap:28px;}
+  .pro-props-panel{display:none;} /* Hide complex props on mobile */
+  .pro-status{top:auto;bottom:20px;}
+}
+
+/* ══ WHY ══ */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.why-c{background:var(--paper);padding:44px 36px;transition:background .4s;}
+.why-c:hover{background:var(--paper-2);}
+.wi{font-size:1.2rem;display:block;margin-bottom:18px;opacity:.7;}
+.why-c h4{font-family:var(--f-d);font-size:1.2rem;font-weight:600;color:var(--ink);margin-bottom:11px;letter-spacing:-.01em;}
+.why-c p{font-size:.9rem;font-weight:400;line-height:1.8;color:var(--ink-60);}
+
+/* ══ FAQ ══ */
+.faq-sec{background:var(--paper-2);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.faq-list{display:flex;flex-direction:column;}
+.faq-item{border-bottom:1px solid var(--rule);overflow:hidden;}
+.faq-item:first-of-type{border-top:1px solid var(--rule);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 0;transition:padding-left .35s var(--eout);gap:16px;}
+.faq-q:hover{padding-left:6px;}
+.faq-q h3{font-family:var(--f-d);font-size:1.1rem;font-weight:600;color:var(--ink);line-height:1.35;}
+.faq-tog{width:22px;height:22px;border:1px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--ink-40);flex-shrink:0;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s;}
+.faq-tog.open{transform:rotate(45deg);background:var(--sage);border-color:var(--sage);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--eout),padding .35s;}
+.faq-a.open{max-height:200px;padding-bottom:20px;}
+.faq-a p{font-size:.93rem;font-weight:400;line-height:1.85;color:var(--ink-60);}
+.faq-cta-box{position:sticky;top:100px;border:1px solid var(--rule);padding:40px;}
+.fcb-label{font-size:.62rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-dk);margin-bottom:18px;display:block;}
+.fcb-title{font-family:var(--f-d);font-size:1.9rem;font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:16px;}
+.fcb-title em{font-style:italic;color:var(--sage);}
+.fcb-body{font-size:.9rem;font-weight:400;line-height:1.75;color:var(--ink-60);margin-bottom:28px;}
+.fcb-seats{display:flex;align-items:center;gap:10px;margin-bottom:28px;padding:12px 16px;background:var(--t-pale);border:1px solid rgba(110,136,109,.15);}
+.fcb-dot{width:8px;height:8px;border-radius:50%;background:#e05a3a;animation:pulse 1.2s ease-in-out infinite;flex-shrink:0;}
+.fcb-st{font-size:.78rem;font-weight:400;color:var(--ink-60);}
+.fcb-st strong{color:var(--sage-dk);font-weight:500;}
+.btn-fcb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:var(--sage);color:#fff;text-decoration:none;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;transition:background .3s;}
+.btn-fcb:hover{background:var(--sage-dk);}
+.btn-fcb-line{display:block;text-align:center;font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-40);text-decoration:none;padding:10px;transition:color .3s;}
+.btn-fcb-line:hover{color:var(--ink);}
+.fcb-phone{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid var(--rule);}
+.fcb-ph-icon{font-size:1rem;opacity:.4;}
+.fcb-ph-n{font-size:.82rem;font-weight:400;color:var(--ink-60);}
+.fcb-ph-n a{color:var(--ink);text-decoration:none;}
+
+/* ══ CONTACT ══ */
+.contact-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:92px;align-items:start;}
+.c-big{font-family:var(--f-d);font-size:clamp(3rem,7vw,6.8rem);font-weight:400;line-height:1.0;letter-spacing:-.02em;color:var(--ink);margin-bottom:44px;}
+.c-big em{font-style:italic;color:var(--sage);}
+.wa-btn{display:inline-flex;align-items:center;gap:14px;padding:15px 36px;background:var(--sage);color:#fff;font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .35s,transform .3s;}
+.wa-btn:hover{background:var(--sage-dk);transform:translateY(-2px);}
+.ctiles{display:flex;flex-direction:column;border-top:1px solid var(--rule);}
+.ctile{padding:24px 0;border-bottom:1px solid var(--rule);display:flex;align-items:flex-start;gap:18px;text-decoration:none;color:var(--ink);transition:padding-left .35s var(--eout);}
+.ctile:hover{padding-left:8px;}
+.ct-i{font-size:.95rem;opacity:.45;flex-shrink:0;padding-top:2px;}
+.ct-b h5{font-size:.62rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--sage-dk);margin-bottom:5px;}
+.ct-b p{font-size:.93rem;font-weight:400;color:var(--ink-60);line-height:1.55;}
+
+/* ══ FOOTER ══ */
+footer{background:var(--ink);padding:clamp(60px,8vw,96px) 0 38px;}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:64px;}
+.ft-logo{font-family:var(--f-d);font-size:1.15rem;font-weight:600;letter-spacing:.1em;color:var(--paper);display:block;margin-bottom:15px;}
+.ft-brand p{font-size:.85rem;font-weight:400;line-height:1.8;color:rgba(244,246,244,.45);max-width:240px;}
+.ft-col h6{font-size:.6rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-lt);margin-bottom:18px;}
+.ft-col a{display:block;font-size:.85rem;font-weight:400;color:rgba(244,246,244,.4);text-decoration:none;margin-bottom:10px;transition:color .25s;}
+.ft-col a:hover{color:rgba(244,246,244,.85);}
+.ft-rule{height:1px;background:rgba(244,246,244,.07);margin-bottom:26px;}
+.ft-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.ft-bot p{font-size:.65rem;letter-spacing:.1em;color:rgba(244,246,244,.3);font-weight:400;}
+
+@media(max-width:960px){
+  .nav-links,.nav-cta{display:none;} .ham{display:flex;}
+  .svc-head,.about-intro,.sw-head,.test-head,.draw-head,
+  .nata-grid,.contact-inner,.faq-grid,.predictor-inner,.testi-head,
+  .results-head,.parents-inner{grid-template-columns:1fr;gap:36px;}
+  .founders-row{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .hero-bar{grid-template-columns:1fr 1fr;}
+  .hero::before{display:none;}
+  .hero-main{padding-left:clamp(24px,5vw,72px);}
+  .ft{grid-template-columns:1fr 1fr;gap:36px;}
+  .sw-grid{grid-template-columns:1fr 1fr;}
+  .test-intro-grid{grid-template-columns:1fr 1fr;}
+  .res-bd{grid-template-columns:1fr 1fr;}
+  .f-photo{max-width:220px;}
+  #floatCta{bottom:20px;right:16px;padding:12px 20px;font-size:.7rem;}
+  .testi-grid{grid-template-columns:1fr;}
+  .placements-grid{grid-template-columns:1fr 1fr;}
+  .faq-cta-box{position:static;}
+  .svc-head{grid-template-columns:1fr;gap:28px;}
+  .parents-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:clamp(3.5rem,17vw,6rem);}
+  .hero-bar{grid-template-columns:1fr 1fr;}
+  .sw-grid{grid-template-columns:1fr 1fr;}
+  .ft{grid-template-columns:1fr;}
+  .f-photo{max-width:180px;}
+  #floatCta{right:12px;bottom:16px;}
+  .placements-grid{grid-template-columns:1fr;}
+  .hero-outcomes{gap:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" role="status" aria-label="Loading Ray Arch Academy">
+  <div class="ld-w" aria-hidden="true">
+    <span>R</span><span>A</span><span>Y</span><span>&nbsp;</span>
+    <span>A</span><span>R</span><span>C</span><span>H</span><span>&nbsp;</span>
+    <span>A</span><span>C</span><span>A</span><span>D</span><span>E</span><span>M</span><span>Y</span>
+  </div>
+  <div class="ld-bar"></div>
+  <div class="ld-sub">Chennai · Architecture · NATA Excellence</div>
+</div>
+
+<!-- URGENCY BANNER -->
+<div id="urgencyBanner" role="banner" aria-label="Enrollment notice">
+  <span>April 2026 batch —</span> only <span>4 seats remaining.</span> Batch starts in <span id="batchCountdown">calculating…</span>
+  <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20reserve%20a%20seat%20for%20the%20April%202026%20batch%20before%20it%20fills%20up" target="_blank" rel="noopener">Reserve your seat →</a>
+  <button class="ub-close" onclick="document.getElementById('urgencyBanner').style.display='none';document.querySelector('nav').style.top='0'" aria-label="Close">✕</button>
+</div>
+
+<!-- FLOATING CTA -->
+<a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20crack%20NATA%202026%20and%20get%20into%20a%20top%20architecture%20college.%20Please%20share%20batch%20details" target="_blank" id="floatCta" aria-label="Join Ray Arch Academy on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Crack NATA 2026
+</a>
+<button id="floatClose" aria-label="Dismiss" onclick="dismissFloat()">✕</button>
+
+<!-- NAV -->
+<header>
+<nav id="mainNav" role="navigation" aria-label="Main navigation" class="shifted">
+  <a href="#home" class="nav-logo">Ray Arch Academy</a>
+  <ul class="nav-links">
+    <li><a href="#services">Programs</a></li>
+    <li><a href="#nata">NATA</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#mocktest">Mock Test</a></li>
+    <li><a href="#drawboard">Drawing Board</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20crack%20NATA%202026.%20I%27d%20like%20to%20book%20a%20free%20consultation%20at%20Ray%20Arch%20Academy" target="_blank" class="nav-cta" rel="noopener">Free Consultation ↗</a>
+  <button class="ham" id="ham" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+</header>
+<nav class="mob-nav" id="mob" aria-label="Mobile navigation">
+  <a href="#services" onclick="cM()">Programs</a>
+  <a href="#nata" onclick="cM()">NATA</a>
+  <a href="#results" onclick="cM()">Results</a>
+  <a href="#mocktest" onclick="cM()">Mock Test</a>
+  <a href="#drawboard" onclick="cM()">Drawing Board</a>
+  <a href="#faq" onclick="cM()">FAQ</a>
+  <a href="#contact" onclick="cM()">Contact</a>
+</nav>
+
+<!-- HERO -->
+<main>
+<section class="hero" id="home" aria-label="Hero">
+  <h1 class="sr-only">Best NATA Coaching in Chennai | Crack NATA 2026 | Ray Arch Academy, Tambaram</h1>
+
+  <div class="hero-main">
+    <div class="hero-kicker" data-r>Chennai · Tambaram · NATA 2026</div>
+
+    <!-- Outcome-driven proof chips -->
+    <div class="hero-outcome-strip" data-r data-d="1">
+      <span class="hoc"><span class="hoc-check">✓</span>100+ students cracked NATA</span>
+      <span class="hoc"><span class="hoc-check">✓</span>SPA · CEPT · NIT placements</span>
+      <span class="hoc"><span class="hoc-check">✓</span>April 2026 batch open</span>
+    </div>
+
+    <div class="hero-h1" role="heading" aria-level="2" data-r data-d="2">
+      Crack<br>
+      <span class="it tc">NATA.</span><br>
+      <span class="th">Get into</span><br>
+      architecture
+    </div>
+
+    <p class="hero-sub" data-r data-d="3">Chennai's most trusted NATA coaching institute. From drawing zero to 130+ scores — taught by practicing architects who know both the exam and the profession.</p>
+
+    <!-- Outcome micro-stats -->
+    <div class="hero-outcomes" data-r data-d="3">
+      <div class="ho-item"><span class="ho-n">148</span><span class="ho-l">Top NATA score</span></div>
+      <div class="ho-item"><span class="ho-n">100+</span><span class="ho-l">Students placed</span></div>
+      <div class="ho-item"><span class="ho-n">5+</span><span class="ho-l">Years of results</span></div>
+    </div>
+
+    <!-- Pricing hint -->
+    <div class="hero-pricing-hint" data-r data-d="3">
+      <strong>Programs from ₹18,000</strong>
+      <span class="pricing-dot" aria-hidden="true"></span>
+      <span>EMI available &nbsp;·&nbsp; No hidden fees</span>
+    </div>
+
+    <!-- Social proof with real student representation -->
+    <div class="hero-proof" data-r data-d="4">
+      <div class="hp-avatars" aria-hidden="true">
+        <div class="hp-avatar fallback" style="background:#e0ebd9;color:#5b6b50;">P</div>
+        <div class="hp-avatar fallback" style="background:#dde8e0;color:#4a7c59;">A</div>
+        <div class="hp-avatar fallback" style="background:#e3dde8;color:#6a4a7c;">K</div>
+        <div class="hp-avatar fallback" style="background:#e8e3dd;color:#7c6b4a;">R</div>
+        <div class="hp-avatar fallback" style="background:#dde8e0;color:#4a7a5a;">M</div>
+      </div>
+      <div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p class="hp-text">Trusted by <strong>100+ students</strong> — placed in SPA, CEPT, NIT, Crescent &amp; more</p>
+      </div>
+    </div>
+
+    <!-- Primary CTA: Assessment funnel -->
+    <div class="hero-actions" data-r data-d="5">
+      <a href="#predictor" class="btn-fill primary-hero">Check My NATA Readiness →</a>
+      <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20crack%20NATA%202026.%20I%27d%20like%20to%20book%20a%20free%20consultation" target="_blank" class="btn-line" rel="noopener">Book Free Consultation</a>
+    </div>
+    <p class="cta-hint" data-r data-d="5">Takes 2 minutes · Free · No commitment required</p>
+
+    <div class="hero-chips" data-r data-d="6">
+      <a href="#mocktest" class="chip active">Try NATA Mock Test →</a>
+      <a href="#nata" class="chip">View Programs &amp; Fees →</a>
+      <a href="#drawboard" class="chip">Open Drawing Board →</a>
+    </div>
+  </div>
+  <div class="hero-bar" data-r aria-label="Academy statistics">
+    <div class="hb-item"><span class="hb-n">100+</span><span class="hb-l">Students placed</span></div>
+    <div class="hb-item"><span class="hb-n">148</span><span class="hb-l">Highest NATA score</span></div>
+    <div class="hb-item"><span class="hb-n">5+</span><span class="hb-l">Years of results</span></div>
+    <div class="hb-item"><span class="hb-n">100%</span><span class="hb-l">Personal mentorship</span></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="rl"></div>
+<section class="gallery-sec" id="gallery" aria-label="Academy gallery">
+  <div class="gallery-head" data-r>
+    <span class="label">Our Academy &amp; Student Work</span>
+    <h2>Where design <em>comes alive</em></h2>
+  </div>
+  <div class="slideshow" role="region" aria-label="Image slideshow" aria-live="polite">
+    <button class="slide-arr l" onclick="moveSlide(-1)" aria-label="Previous slide">←</button>
+    <button class="slide-arr r" onclick="moveSlide(1)" aria-label="Next slide">→</button>
+    <div class="slide active" aria-label="Slide 1">
+      <div class="slide-placeholder" style="background:linear-gradient(135deg,#1f2920,#2e3b2f);color:rgba(244,246,244,0.15);font-size:1rem;letter-spacing:.3em;">ACADEMY EXTERIOR</div>
+      <div class="slide-caption"><span class="cap-label">Our Studio</span><p class="cap-text">Ray Arch Academy, Camproad Tambaram</p></div>
+    </div>
+    <div class="slide" aria-label="Slide 2">
+      <div class="slide-placeholder" style="background:linear-gradient(135deg,#1a201c,#252e26);color:rgba(244,246,244,0.12);font-size:1rem;letter-spacing:.3em;">STUDIO INTERIOR</div>
+      <div class="slide-caption"><span class="cap-label">Learning Space</span><p class="cap-text">Where creativity and precision meet</p></div>
+    </div>
+    <div class="slide" aria-label="Slide 3">
+      <div class="slide-placeholder" style="background:linear-gradient(135deg,#1c211d,#29332b);color:rgba(244,246,244,0.12);font-size:1rem;letter-spacing:.3em;">STUDENT DRAWING</div>
+      <div class="slide-caption"><span class="cap-label">Student Work</span><p class="cap-text">Perspective study — NATA 2025 batch</p></div>
+    </div>
+    <div class="slide" aria-label="Slide 4">
+      <div class="slide-placeholder" style="background:linear-gradient(135deg,#141815,#1f2620);color:rgba(244,246,244,0.12);font-size:1rem;letter-spacing:.3em;">SOFTWARE CLASS</div>
+      <div class="slide-caption"><span class="cap-label">Software Training</span><p class="cap-text">AutoCAD &amp; Revit live session</p></div>
+    </div>
+    <div class="slide" aria-label="Slide 5">
+      <div class="slide-placeholder" style="background:linear-gradient(135deg,#1a1c1a,#2a2e2a);color:rgba(244,246,244,0.12);font-size:1rem;letter-spacing:.3em;">PORTFOLIO WORK</div>
+      <div class="slide-caption"><span class="cap-label">Student Portfolio</span><p class="cap-text">Architecture entrance portfolio — 2025 batch</p></div>
+    </div>
+  </div>
+  <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slide navigation"></div>
+  <div class="gallery-footer">
+    <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20see%20more%20student%20work%20from%20Ray%20Arch%20Academy" target="_blank" class="gallery-cta" rel="noopener">See more student work</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="rl"></div>
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="svc-head">
+      <div data-r>
+        <span class="label">What We Offer</span>
+        <h2 class="display" id="svc-h">From zero to<br><em>top college</em></h2>
+      </div>
+      <p class="body-copy" data-r data-d="1">Not a coaching factory — a studio where future architects crack NATA and enter top colleges. Every program is taught personally by practicing architects. No junior staff. No shortcuts.</p>
+    </div>
+    <div role="list">
+      <div class="svc-row" data-r role="listitem">
+        <span class="svc-n">01</span>
+        <div>
+          <div class="svc-name">NATA Coaching</div>
+          <p class="svc-desc">Drawing aptitude, mathematics, spatial reasoning — structured mock tests, personalised score analysis, and exam-day strategy from architects who cracked it themselves. April 2026 batch open now.</p>
+        </div>
+        <span class="svc-arr" aria-hidden="true">↗</span>
+      </div>
+      <div class="svc-row" data-r data-d="1" role="listitem">
+        <span class="svc-n">02</span>
+        <div>
+          <div class="svc-name">Architecture Software Training</div>
+          <p class="svc-desc">Eight industry tools — AutoCAD, Revit, SketchUp, 3ds Max, Lumion, D5, Rhino, and Photoshop — taught through real projects. You graduate with a portfolio that speaks for itself.</p>
+        </div>
+        <span class="svc-arr" aria-hidden="true">↗</span>
+      </div>
+      <div class="svc-row" data-r data-d="2" role="listitem">
+        <span class="svc-n">03</span>
+        <div>
+          <div class="svc-name">Design Thinking &amp; Aptitude</div>
+          <p class="svc-desc">Spatial intuition, compositional logic, and creative problem-solving — the foundations that distinguish great architects from the rest. We train the mind, not just the hand.</p>
+        </div>
+        <span class="svc-arr" aria-hidden="true">↗</span>
+      </div>
+      <div class="svc-row" data-r data-d="3" role="listitem">
+        <span class="svc-n">04</span>
+        <div>
+          <div class="svc-name">Portfolio Development</div>
+          <p class="svc-desc">Guided creation of a professional architecture portfolio — project selection, visual narrative, and presentation that opens doors to the top architecture colleges across India.</p>
+        </div>
+        <span class="svc-arr" aria-hidden="true">↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NATA SCORE PREDICTOR / LEAD FUNNEL -->
+<div class="rl"></div>
+<section class="predictor-sec" id="predictor" aria-labelledby="pred-h">
+  <div class="wrap">
+    <div class="predictor-inner">
+      <div class="pred-left" data-r>
+        <span class="pred-label">Free 2-Minute Assessment</span>
+        <h2 class="pred-title" id="pred-h">Find out if you're<br>on track to <em>crack it</em></h2>
+        <p class="pred-body">Answer 5 quick questions. We'll tell you your current NATA readiness, identify your gaps, and show you exactly which program gets you into your target college.</p>
+        <div class="pred-promise">
+          <div class="pp-item"><div class="pp-dot"></div>Takes under 2 minutes</div>
+          <div class="pp-item"><div class="pp-dot"></div>Personalised program recommendation + pricing</div>
+          <div class="pp-item"><div class="pp-dot"></div>Free consultation offer with your result</div>
+          <div class="pp-item"><div class="pp-dot"></div>Completely confidential — no spam</div>
+        </div>
+      </div>
+      <div class="pred-form" data-r data-d="2" id="predForm">
+        <div class="pf-progress"><div class="pf-prog-fill" id="pfProg" style="width:20%"></div></div>
+
+        <!-- Step 1 -->
+        <div class="pf-step active" id="pfs1">
+          <span class="pf-step-label">Step 1 of 5</span>
+          <p class="pf-q">How far is your NATA 2026 exam?</p>
+          <div class="pf-opts">
+            <button class="pf-opt" onclick="pfNext(1,'6+ months',this)"><span class="pf-opt-l">A</span>6+ months away</button>
+            <button class="pf-opt" onclick="pfNext(1,'3-6 months',this)"><span class="pf-opt-l">B</span>3–6 months</button>
+            <button class="pf-opt" onclick="pfNext(1,'1-3 months',this)"><span class="pf-opt-l">C</span>1–3 months</button>
+            <button class="pf-opt" onclick="pfNext(1,'Under 1 month',this)"><span class="pf-opt-l">D</span>Less than 1 month</button>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="pf-step" id="pfs2">
+          <span class="pf-step-label">Step 2 of 5</span>
+          <p class="pf-q">Where are you with preparation right now?</p>
+          <div class="pf-opts">
+            <button class="pf-opt" onclick="pfNext(2,'Starting fresh',this)"><span class="pf-opt-l">A</span>Complete beginner — starting fresh</button>
+            <button class="pf-opt" onclick="pfNext(2,'Self-studying',this)"><span class="pf-opt-l">B</span>Self-studying for a few weeks</button>
+            <button class="pf-opt" onclick="pfNext(2,'Some coaching',this)"><span class="pf-opt-l">C</span>Had some coaching before</button>
+            <button class="pf-opt" onclick="pfNext(2,'Advanced',this)"><span class="pf-opt-l">D</span>Preparing for 3+ months</button>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="pf-step" id="pfs3">
+          <span class="pf-step-label">Step 3 of 5</span>
+          <p class="pf-q">What's your biggest weak area right now?</p>
+          <div class="pf-opts">
+            <button class="pf-opt" onclick="pfNext(3,'Drawing',this)"><span class="pf-opt-l">A</span>Drawing &amp; freehand sketching</button>
+            <button class="pf-opt" onclick="pfNext(3,'Mathematics',this)"><span class="pf-opt-l">B</span>Mathematics &amp; proportions</button>
+            <button class="pf-opt" onclick="pfNext(3,'Spatial',this)"><span class="pf-opt-l">C</span>Spatial reasoning &amp; 3D thinking</button>
+            <button class="pf-opt" onclick="pfNext(3,'All areas',this)"><span class="pf-opt-l">D</span>All areas need serious work</button>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="pf-step" id="pfs4">
+          <span class="pf-step-label">Step 4 of 5</span>
+          <p class="pf-q">Which college are you targeting?</p>
+          <div class="pf-opts">
+            <button class="pf-opt" onclick="pfNext(4,'NIT/SPA/CEPT',this)"><span class="pf-opt-l">A</span>NIT / SPA / CEPT (top national)</button>
+            <button class="pf-opt" onclick="pfNext(4,'TN Government',this)"><span class="pf-opt-l">B</span>Government college in Tamil Nadu</button>
+            <button class="pf-opt" onclick="pfNext(4,'Private college',this)"><span class="pf-opt-l">C</span>Manipal / VIT / Crescent / SRM</button>
+            <button class="pf-opt" onclick="pfNext(4,'Undecided',this)"><span class="pf-opt-l">D</span>Still deciding — need guidance</button>
+          </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="pf-step" id="pfs5">
+          <span class="pf-step-label">Step 5 of 5 — Almost there!</span>
+          <p class="pf-q">Get your result + free consultation offer</p>
+          <input class="pf-input" type="text" id="pfName" placeholder="Your name" autocomplete="name">
+          <input class="pf-input" type="tel" id="pfPhone" placeholder="WhatsApp number" autocomplete="tel">
+          <p class="pf-hint">No spam. We'll send your readiness score and a consultation offer — that's it.</p>
+          <button class="btn-pred" onclick="pfShowResult()">See My Readiness Score + Recommended Program →</button>
+        </div>
+        <!-- Result -->
+        <div class="pf-step" id="pfs_result">
+          <div class="pf-result">
+            <span class="pfr-score" id="pfrScore">68</span>
+            <p class="pfr-range" id="pfrRange">Estimated NATA Readiness — Intermediate</p>
+            <p class="pfr-msg" id="pfrMsg">You have a solid foundation — the right coaching will take you to 130+</p>
+            <div class="pfr-program" id="pfrProg"><strong>Recommended Program:</strong> NATA Intensive (3-month)</div>
+            <a href="#" id="pfrWaBtn" class="btn-wa-pred" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Claim Free Consultation on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS & PLACEMENTS -->
+<div class="rl"></div>
+<section class="sec results-sec" id="results" aria-labelledby="res-head-h">
+  <div class="wrap">
+    <div class="results-head">
+      <span class="label" data-r>Where Our Students Go</span>
+      <h2 class="display" id="res-head-h" data-r data-d="1">100+ students.<br><em>Top colleges.</em></h2>
+    </div>
+
+    <div class="results-ticker" aria-label="College placements ticker">
+      <div class="ticker-track" id="ticker">
+        <div class="tk-item"><span class="tk-college">SPA Delhi</span><span class="tk-count">3 students</span></div>
+        <div class="tk-item"><span class="tk-college">CEPT Ahmedabad</span><span class="tk-count">2 students</span></div>
+        <div class="tk-item"><span class="tk-college">Manipal School of Architecture</span><span class="tk-count">8 students</span></div>
+        <div class="tk-item"><span class="tk-college">VIT Vellore</span><span class="tk-count">6 students</span></div>
+        <div class="tk-item"><span class="tk-college">MEASI Academy</span><span class="tk-count">12 students</span></div>
+        <div class="tk-item"><span class="tk-college">Crescent School of Architecture</span><span class="tk-count">5 students</span></div>
+        <div class="tk-item"><span class="tk-college">SRM Institute</span><span class="tk-count">9 students</span></div>
+        <div class="tk-item"><span class="tk-college">Saveetha School</span><span class="tk-count">7 students</span></div>
+        <div class="tk-item"><span class="tk-college">Hindustan University</span><span class="tk-count">5 students</span></div>
+        <div class="tk-item"><span class="tk-college">NIT Trichy</span><span class="tk-count">2 students</span></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="tk-item"><span class="tk-college">SPA Delhi</span><span class="tk-count">3 students</span></div>
+        <div class="tk-item"><span class="tk-college">CEPT Ahmedabad</span><span class="tk-count">2 students</span></div>
+        <div class="tk-item"><span class="tk-college">Manipal School of Architecture</span><span class="tk-count">8 students</span></div>
+        <div class="tk-item"><span class="tk-college">VIT Vellore</span><span class="tk-count">6 students</span></div>
+        <div class="tk-item"><span class="tk-college">MEASI Academy</span><span class="tk-count">12 students</span></div>
+        <div class="tk-item"><span class="tk-college">Crescent School of Architecture</span><span class="tk-count">5 students</span></div>
+        <div class="tk-item"><span class="tk-college">SRM Institute</span><span class="tk-count">9 students</span></div>
+        <div class="tk-item"><span class="tk-college">Saveetha School</span><span class="tk-count">7 students</span></div>
+        <div class="tk-item"><span class="tk-college">Hindustan University</span><span class="tk-count">5 students</span></div>
+        <div class="tk-item"><span class="tk-college">NIT Trichy</span><span class="tk-count">2 students</span></div>
+      </div>
+    </div>
+
+    <div class="placements-grid" data-r data-d="2">
+      <div class="plc">
+        <span class="plc-year">NATA 2025</span>
+        <div class="plc-name">Priya A.</div>
+        <div class="plc-college">SPA New Delhi</div>
+        <div class="plc-score">148 <span>/ 200 NATA Score</span></div>
+      </div>
+      <div class="plc">
+        <span class="plc-year">NATA 2025</span>
+        <div class="plc-name">Karthik R.</div>
+        <div class="plc-college">CEPT Ahmedabad</div>
+        <div class="plc-score">141 <span>/ 200 NATA Score</span></div>
+      </div>
+      <div class="plc">
+        <span class="plc-year">NATA 2024</span>
+        <div class="plc-name">Ananya S.</div>
+        <div class="plc-college">Manipal School of Architecture</div>
+        <div class="plc-score">136 <span>/ 200 NATA Score</span></div>
+      </div>
+      <div class="plc">
+        <span class="plc-year">NATA 2025</span>
+        <div class="plc-name">Rajan M.</div>
+        <div class="plc-college">NIT Trichy</div>
+        <div class="plc-score">139 <span>/ 200 NATA Score</span></div>
+      </div>
+      <div class="plc">
+        <span class="plc-year">NATA 2024</span>
+        <div class="plc-name">Deepika V.</div>
+        <div class="plc-college">Crescent School of Architecture</div>
+        <div class="plc-score">128 <span>/ 200 NATA Score</span></div>
+      </div>
+      <div class="plc">
+        <span class="plc-year">NATA 2025</span>
+        <div class="plc-name">Arun K.</div>
+        <div class="plc-college">SRM Institute of Architecture</div>
+        <div class="plc-score">132 <span>/ 200 NATA Score</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="rl"></div>
+<section class="sec testi-sec" id="testimonials" aria-labelledby="test-h2">
+  <div class="wrap">
+    <div class="testi-head">
+      <div data-r>
+        <span class="label">What Students &amp; Parents Say</span>
+        <h2 class="display" id="test-h2">Real students.<br><em>Real results.</em></h2>
+      </div>
+      <p class="body-copy" data-r data-d="1">Every review is genuine — from students who cracked NATA and parents who watched their child transform. We don't coach hundreds at a time. We know every student by name, struggle, and strength.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard" data-r>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"I came in knowing nothing about NATA. Ar. Ramya broke down every drawing concept so clearly — within 3 months I was scoring 130+. The mock tests are exactly like the real exam."</p>
+        <div class="tc-meta">
+          <div class="tc-init tc-init-inner">P</div>
+          <div>
+            <span class="tc-name">Priya Anandhan</span>
+            <span class="tc-detail">NATA Score 148 · SPA Delhi 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" data-r data-d="1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"The software training at Ray Arch is exceptional. Ar. Olimaran teaches Revit and AutoCAD the way a professional would use it on site — not just theory. My portfolio got me into 3 colleges."</p>
+        <div class="tc-meta">
+          <div class="tc-init tc-init-inner">K</div>
+          <div>
+            <span class="tc-name">Karthik Rajan</span>
+            <span class="tc-detail">NATA + Software Batch · 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard parent" data-r data-d="2">
+        <div class="tc-stars" style="color:#7c6b4a;">★★★★★</div>
+        <p class="tc-quote">"As a parent, I was worried about sending my daughter to coaching. At Ray Arch, the founders themselves teach every class — no junior staff. The progress in 6 months was remarkable."</p>
+        <div class="tc-meta">
+          <div class="tc-init" style="background:rgba(124,107,74,.1);color:#7c6b4a;">V</div>
+          <div>
+            <span class="tc-name">Mrs. Vijayalakshmi S.</span>
+            <span class="tc-detail">Parent · Daughter placed at MEASI 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" data-r data-d="3">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"I attempted NATA once before and failed. After the crash course at Ray Arch Academy, I cleared it with 126. Ar. Ramya's time management strategies alone are worth enrolling for."</p>
+        <div class="tc-meta">
+          <div class="tc-init tc-init-inner">A</div>
+          <div>
+            <span class="tc-name">Ananya Suresh</span>
+            <span class="tc-detail">Crash Course · Manipal Architecture 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard parent" data-r data-d="4">
+        <div class="tc-stars" style="color:#7c6b4a;">★★★★★</div>
+        <p class="tc-quote">"The drawing board on the website helped my son practice daily at home. And when we visited, the studio felt like a real architecture office — not a coaching centre. That environment matters."</p>
+        <div class="tc-meta">
+          <div class="tc-init" style="background:rgba(124,107,74,.1);color:#7c6b4a;">M</div>
+          <div>
+            <span class="tc-name">Mr. Murali Krishnan</span>
+            <span class="tc-detail">Parent · Son enrolled in NATA Foundation batch</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" data-r data-d="5">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"Small batches meant I actually got individual feedback on every drawing. That's what made the difference. I got into Crescent School of Architecture in my first attempt."</p>
+        <div class="tc-meta">
+          <div class="tc-init tc-init-inner">R</div>
+          <div>
+            <span class="tc-name">Rajan Moorthy</span>
+            <span class="tc-detail">NATA Intensive · Crescent School 2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOR PARENTS ══ -->
+<div class="rl"></div>
+<section class="parents-sec" id="parents" aria-labelledby="parents-h">
+  <div class="wrap">
+    <div class="parents-inner">
+      <div data-r>
+        <span class="parents-label">A Note for Parents</span>
+        <h2 class="parents-title" id="parents-h">Your child's future<br>is our <em>responsibility</em></h2>
+        <p class="parents-body">We understand that enrolling your child in coaching is a decision that requires trust. Here's what you can expect from us — not just from your child.</p>
+        <div class="parents-cta-row">
+          <a href="https://wa.me/919176463826?text=Hi%2C%20I%20am%20a%20parent%20enquiring%20about%20NATA%20coaching%20at%20Ray%20Arch%20Academy%20for%20my%20child.%20I%27d%20like%20to%20know%20about%20the%20April%202026%20batch%2C%20fee%20structure%2C%20and%20schedule" target="_blank" class="btn-parents-wa" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Ask Us on WhatsApp — No Pressure
+          </a>
+          <span class="parents-assurance">We welcome parent visits. Come in, meet the founders, and sit in on a class before enrolling.</span>
+        </div>
+      </div>
+      <div class="parents-grid" data-r data-d="2">
+        <div class="pg-item">
+          <span class="pg-icon" aria-hidden="true">👩‍🏫</span>
+          <div class="pg-title">Founders Teach Every Class</div>
+          <p class="pg-body">No junior staff, no outsourced teaching. Ar. Ramya and Ar. Olimaran personally take every session — your child gets expert attention, always.</p>
+        </div>
+        <div class="pg-item">
+          <span class="pg-icon" aria-hidden="true">📲</span>
+          <div class="pg-title">Regular Progress Updates</div>
+          <p class="pg-body">We send you weekly progress notes over WhatsApp — drawing scores, attendance, weak areas being worked on. You are always informed.</p>
+        </div>
+        <div class="pg-item">
+          <span class="pg-icon" aria-hidden="true">🔒</span>
+          <div class="pg-title">Safe, Focused Environment</div>
+          <p class="pg-body">Small batches, no distractions. The academy runs with a professional studio culture — focused, respectful, and designed for serious students.</p>
+        </div>
+        <div class="pg-item">
+          <span class="pg-icon" aria-hidden="true">💳</span>
+          <div class="pg-title">Transparent Fees — EMI Available</div>
+          <p class="pg-body">No hidden charges. Programs start from ₹18,000. EMI options available for all programs. We discuss the fee openly on your first call.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<div class="rl"></div>
+<section class="sec about-bg" id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="about-intro">
+      <div data-r>
+        <span class="label">Our Founders</span>
+        <h2 class="display" id="team-h">Taught by people<br>who <em>build</em></h2>
+      </div>
+      <p class="about-q" data-r data-d="1">"We don't just teach NATA — we teach you <span>how architects think.</span> Every concept is grounded in real practice."</p>
+    </div>
+    <div class="founders-row">
+      <div class="founder" data-r>
+        <div class="f-photo">
+          <img src="https://raw.githubusercontent.com/olimaran08/rayy/main/ramya1.png"
+               alt="Ar. Ramya D — Co-Founder, Lead Architect and NATA Expert at Ray Arch Academy Chennai"
+               loading="lazy"
+               onerror="this.parentElement.innerHTML='<div class=f-init>R</div>'">
+        </div>
+        <div class="f-name">Ar. Ramya D</div>
+        <span class="f-role">Co-Founder · Lead Architect · NATA Expert</span>
+        <p>5+ years of architectural practice and NATA coaching in Chennai. Specialises in spatial design, drawing aptitude, and exam strategy — consistently producing top scorers across every batch, year after year.</p>
+        <div class="f-creds">
+          <span class="f-cred">B.Arch</span>
+          <span class="f-cred">5+ Yrs Practice</span>
+          <span class="f-cred">NATA Coach</span>
+          <span class="f-cred">Design Director</span>
+        </div>
+      </div>
+      <div class="founder" data-r data-d="2">
+        <div class="f-photo">
+          <img src="https://raw.githubusercontent.com/olimaran08/rayy/main/oli.png"
+               alt="Ar. Olimaran R — Co-Founder, M.Arch, Software Specialist at Ray Arch Academy"
+               loading="lazy"
+               onerror="this.parentElement.innerHTML='<div class=f-init>O</div>'">
+        </div>
+        <div class="f-name">Ar. Olimaran R</div>
+        <span class="f-role">Co-Founder · M.Arch · Software Specialist</span>
+        <p>Master of Architecture with deep expertise in AutoCAD, Revit, and advanced 3D visualisation. Bridges traditional architectural education with the digital tools that define the modern profession.</p>
+        <div class="f-creds">
+          <span class="f-cred">M.Arch</span>
+          <span class="f-cred">BIM Expert</span>
+          <span class="f-cred">8 Software Tools</span>
+          <span class="f-cred">Active Practice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NATA PROGRAMS -->
+<div class="rl"></div>
+<section class="sec" id="nata" aria-labelledby="nata-h">
+  <div class="wrap">
+    <div class="nata-grid">
+      <div>
+        <span class="label" data-r>NATA 2026 Preparation</span>
+        <h2 class="display" id="nata-h" data-r data-d="1">Master every<br>part of the <em>exam</em></h2>
+        <ul class="nata-list" data-r data-d="2" aria-label="What we cover">
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>Mathematics fundamentals &amp; problem-solving</span></li>
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>Drawing skills &amp; spatial visualization</span></li>
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>General aptitude &amp; logical reasoning</span></li>
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>Full-length mock tests with detailed analytics</span></li>
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>Time management &amp; exam-day strategy</span></li>
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>Portfolio development guidance</span></li>
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>Online &amp; offline — flexible batch timings</span></li>
+          <li class="nata-item"><span class="nata-dot" aria-hidden="true">◆</span><span>Individual drawing critique after every class</span></li>
+        </ul>
+      </div>
+      <div data-r data-d="2">
+        <p class="prog-t">Programs &amp; Pricing</p>
+        <div>
+          <div class="prog">
+            <div class="prog-h" onclick="tP(this)">
+              <h4>NATA Foundation</h4>
+              <div class="prog-r"><span class="prog-dur">6 months</span><span class="prog-tog" aria-hidden="true">+</span></div>
+            </div>
+            <div class="prog-b">
+              <p>Comprehensive NATA preparation from the ground up — drawing, maths, aptitude, and mock tests. Perfect for beginners who want confident, structured progress. Small batches, personal attention. April 2026 batch.</p>
+              <div class="prog-price-row">
+                <span class="prog-price">₹38,000</span>
+                <span class="prog-emi">EMI from ₹6,400/mo</span>
+              </div>
+              <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20crack%20NATA%202026%20and%20enroll%20in%20the%20NATA%20Foundation%206-month%20program.%20My%20current%20level%20is%20beginner%20and%20I%20am%20targeting%20the%20April%202026%20batch" target="_blank" class="prog-cta" rel="noopener">Reserve a seat for April batch →</a>
+            </div>
+          </div>
+          <div class="prog">
+            <div class="prog-h" onclick="tP(this)">
+              <h4>NATA Intensive</h4>
+              <div class="prog-r"><span class="prog-dur">3 months</span><span class="prog-tog" aria-hidden="true">+</span></div>
+            </div>
+            <div class="prog-b">
+              <p>Accelerated track with mock tests every fortnight, advanced drawing critique, and personalised score plans — for students who have some foundation and want to push for 130+.</p>
+              <div class="prog-price-row">
+                <span class="prog-price">₹24,000</span>
+                <span class="prog-emi">EMI from ₹8,000/mo</span>
+              </div>
+              <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20crack%20NATA%202026%20with%20the%20Intensive%203-month%20program.%20I%20have%20some%20preparation%20already%20and%20am%20targeting%20130%2B.%20Please%20share%20April%202026%20batch%20details" target="_blank" class="prog-cta" rel="noopener">Enquire about this program →</a>
+            </div>
+          </div>
+          <div class="prog">
+            <div class="prog-h" onclick="tP(this)">
+              <h4>NATA Crash Course</h4>
+              <div class="prog-r"><span class="prog-dur">1 month</span><span class="prog-tog" aria-hidden="true">+</span></div>
+            </div>
+            <div class="prog-b">
+              <p>High-intensity final sprint — key exam topics, rapid daily practice, and proven exam-day strategies. For when time is short but ambition is not. Limited seats per batch.</p>
+              <div class="prog-price-row">
+                <span class="prog-price">₹18,000</span>
+                <span class="prog-emi">No EMI — one-time</span>
+              </div>
+              <a href="https://wa.me/919176463826?text=Hi%2C%20my%20NATA%202026%20exam%20is%20very%20close.%20I%20want%20to%20enroll%20in%20the%20Crash%20Course%20immediately%20for%20last-minute%20preparation" target="_blank" class="prog-cta" rel="noopener">Enquire about crash course →</a>
+            </div>
+          </div>
+          <div class="prog">
+            <div class="prog-h" onclick="tP(this)">
+              <h4>Portfolio Development</h4>
+              <div class="prog-r"><span class="prog-dur">2 weeks</span><span class="prog-tog" aria-hidden="true">+</span></div>
+            </div>
+            <div class="prog-b">
+              <p>Professional architecture portfolio — project selection, layout, and presentation that gets you into top colleges. Can be combined with any NATA program above.</p>
+              <div class="prog-price-row">
+                <span class="prog-price">₹12,000</span>
+                <span class="prog-emi">Bundled discount available</span>
+              </div>
+              <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20know%20about%20Portfolio%20Development%20at%20Ray%20Arch%20Academy%20and%20whether%20I%20can%20bundle%20it%20with%20NATA%20coaching" target="_blank" class="prog-cta" rel="noopener">Enquire about portfolio program →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<div class="rl"></div>
+<section class="sec sw-bg" id="software" aria-labelledby="sw-h">
+  <div class="wrap">
+    <div class="sw-head">
+      <div data-r>
+        <span class="label">Architecture Software Training Chennai</span>
+        <h2 class="display" id="sw-h">Eight tools.<br><em>One</em> academy.</h2>
+      </div>
+      <p class="body-copy" data-r data-d="1">From 2D drafting to real-time rendering — every tool the profession demands, taught from beginner to professional level with real projects. Graduate with a portfolio that speaks before you do.</p>
+    </div>
+    <div class="sw-grid" data-r data-d="2">
+      <div class="sw"><span class="sw-code">AC</span><h3>AutoCAD</h3><p>Precision 2D drafting and 3D modelling — the universal language of architecture and construction documentation.</p></div>
+      <div class="sw"><span class="sw-code">RV</span><h3>Revit — BIM</h3><p>Intelligent Building Information Modelling for modern architectural practice, documentation, and coordination.</p></div>
+      <div class="sw"><span class="sw-code">SU</span><h3>SketchUp</h3><p>Fast, intuitive 3D conceptual modelling for rapid design exploration and client presentations.</p></div>
+      <div class="sw"><span class="sw-code">3D</span><h3>3ds Max</h3><p>Photorealistic rendering and animation for cinematic architectural visualisation and walkthroughs.</p></div>
+      <div class="sw"><span class="sw-code">PS</span><h3>Photoshop</h3><p>Post-processing and compositing for polished presentation boards, portfolios, and render overlays.</p></div>
+      <div class="sw"><span class="sw-code">LU</span><h3>Lumion</h3><p>Real-time environment rendering and lifelike architectural walkthroughs — fast, beautiful results.</p></div>
+      <div class="sw"><span class="sw-code">RG</span><h3>Rhino + Grasshopper</h3><p>Parametric and computational design for innovative geometries and data-driven architectural forms.</p></div>
+      <div class="sw"><span class="sw-code">D5</span><h3>D5 Render</h3><p>Next-generation real-time rendering for ultra-high-fidelity architectural imagery and client deliverables.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<div class="rl"></div>
+<section class="tl-sec" id="timeline" aria-labelledby="timeline-h">
+  <div class="wrap">
+    <div class="tl-inner">
+      <div data-r>
+        <span class="tl-lbl">NATA 2026</span>
+        <h2 class="tl-title" id="timeline-h">Your roadmap to<br><em>architecture</em></h2>
+        <p class="tl-body">Understand the key milestones to secure your architecture admission. Stay prepared, stay ahead.</p>
+      </div>
+      <div class="tl-steps" data-r data-d="2">
+        <div class="tls">
+          <div class="tls-num">1</div>
+          <div class="tls-body">
+            <div class="tls-month">March 2026</div>
+            <div class="tls-t">NATA Registration Opens</div>
+            <div class="tls-d">Official notification and application portal opens. We guide our students through the entire application process to ensure zero errors.</div>
+          </div>
+        </div>
+        <div class="tls">
+          <div class="tls-num">2</div>
+          <div class="tls-body">
+            <div class="tls-month">April 2026</div>
+            <div class="tls-t">First NATA Session</div>
+            <div class="tls-d">Your first opportunity to score high. Over 80% of our top scorers achieve their best results in this very first attempt.</div>
+          </div>
+        </div>
+        <div class="tls">
+          <div class="tls-num">3</div>
+          <div class="tls-body">
+            <div class="tls-month">May & June 2026</div>
+            <div class="tls-t">Subsequent Sessions</div>
+            <div class="tls-d">Additional NATA sessions are held. The Council of Architecture takes your best score out of all attempted sessions for admission rank.</div>
+          </div>
+        </div>
+        <div class="tls">
+          <div class="tls-num">4</div>
+          <div class="tls-body">
+            <div class="tls-month">July 2026</div>
+            <div class="tls-t">Admissions & Counselling</div>
+            <div class="tls-d">Anna University counselling begins for TN government colleges, while private universities conduct their separate intake based on your NATA score.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCK TEST -->
+<div class="rl"></div>
+<section class="sec test-sec" id="mocktest" aria-labelledby="test-h">
+  <div class="wrap">
+    <div class="test-head">
+      <div data-r>
+        <span class="label">Free Practice</span>
+        <h2 class="display" id="test-h">NATA<br><em>Mock Test</em></h2>
+      </div>
+      <div data-r data-d="1">
+        <p class="body-copy" style="margin-bottom:28px;">Timed, scored, and exactly like the actual NATA. Drawing Aptitude, Spatial Reasoning, and Mathematics — choose your level and begin.</p>
+        <div class="diff-row" role="group" aria-label="Select difficulty">
+          <button class="diff-btn active" onclick="setDiff('easy',this)" aria-pressed="true">Easy</button>
+          <button class="diff-btn" onclick="setDiff('medium',this)" aria-pressed="false">Medium</button>
+          <button class="diff-btn" onclick="setDiff('hard',this)" aria-pressed="false">Hard</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-shell" data-r data-d="2">
+      <div class="test-topbar">
+        <span class="test-title-sm">NATA Sample Test — Ray Arch Academy</span>
+        <span class="test-diff-badge" id="diffBadge">Easy</span>
+        <span class="test-timer" id="timerDisplay" aria-live="polite">15:00</span>
+      </div>
+      <div class="test-pb"><div class="test-pf" id="progressFill"></div></div>
+
+      <div class="test-screen active" id="scIntro">
+        <span class="label">Assessment Overview</span>
+        <div class="test-intro-grid">
+          <div class="tsbox"><span class="tsn">10</span><span class="tsl">Questions</span></div>
+          <div class="tsbox"><span class="tsn">15</span><span class="tsl">Minutes</span></div>
+          <div class="tsbox"><span class="tsn" id="diffLabel">Easy</span><span class="tsl">Difficulty</span></div>
+        </div>
+        <p style="font-size:.97rem;font-weight:400;line-height:1.85;color:var(--ink-60);margin-bottom:30px;max-width:520px;">
+          This mini-test covers Drawing Aptitude, Spatial Reasoning, and Mathematics — the three core areas of the NATA examination. After completion you'll receive a personalised score analysis and a free consultation offer.
+        </p>
+        <button class="btn-test primary" onclick="startTest()">Begin Test →</button>
+      </div>
+
+      <div class="test-screen" id="scQ">
+        <div class="q-meta">
+          <span class="q-num" id="qNum">Question 1 of 10</span>
+          <span class="q-cat" id="qCat">Drawing Aptitude</span>
+        </div>
+        <p class="q-text" id="qText"></p>
+        <div class="options" id="optContainer" role="list"></div>
+        <div class="q-nav">
+          <div class="q-dots" id="qDots" role="tablist"></div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-test secondary" id="btnPrev" onclick="prevQ()" disabled>← Prev</button>
+            <button class="btn-test primary" id="btnNext" onclick="nextQ()">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-screen" id="scResult">
+        <span class="label">Your Result</span>
+        <div class="res-ring-wrap" aria-hidden="true">
+          <div class="res-ring">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <circle class="rtrack" cx="75" cy="75" r="60"/>
+              <circle class="rfill" id="ringFill" cx="75" cy="75" r="60"/>
+            </svg>
+            <div class="res-pct" id="resultPct">0<span>%</span></div>
+          </div>
+        </div>
+        <p class="res-msg" id="resultMsg">Well done!</p>
+        <p class="res-sub" id="resultSub"></p>
+        <div class="res-bd">
+          <div class="rbi"><span class="rbn" id="rbCorrect">0</span><span class="rbl">Correct</span></div>
+          <div class="rbi"><span class="rbn" id="rbWrong">0</span><span class="rbl">Incorrect</span></div>
+          <div class="rbi"><span class="rbn" id="rbTime">0s</span><span class="rbl">Time Used</span></div>
+        </div>
+        <div class="res-funnel" id="resFunnel">
+          <p class="rf-title" id="rfTitle">Ready to turn this into a NATA rank?</p>
+          <p class="rf-sub" id="rfSub">Our coaches will personally analyse your weak areas and build you a custom study plan. First consultation is completely free.</p>
+          <a href="#" id="resWaBtn" class="res-wa-btn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Get Free Analysis on WhatsApp
+          </a>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;">
+          <button class="btn-test primary" onclick="retryTest()">Retake Test</button>
+          <a href="https://wa.me/919176463826?text=I%20just%20took%20the%20NATA%20mock%20test%20and%20want%20to%20crack%20NATA%202026.%20I%27d%20like%20to%20enroll%20in%20the%20April%20batch" target="_blank" class="btn-test secondary" style="text-decoration:none;display:inline-flex;align-items:center;">Enroll for April Batch ↗</a>
+        </div>
+        <div class="exp-block">
+          <p class="exp-title">Explanations</p>
+          <div id="expContainer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRAWING BOARD STUDIO (REVAMPED: APPLE PROCREATE VIBE) -->
+<div class="rl"></div>
+<section class="sec draw-sec" id="drawboard" aria-labelledby="draw-h">
+  <div class="wrap">
+    <div class="draw-head">
+      <div data-r>
+        <span class="label">Practice Studio</span>
+        <h2 class="display" id="draw-h">Drawing<br><em>Studio</em></h2>
+      </div>
+      <div data-r data-d="1">
+        <p class="body-copy" style="margin-bottom:28px;">A proper architect's drawing studio — featuring an advanced bezier-smoothing engine for completely fluid strokes. Practice your perspective grids exactly the way NATA expects you to draw.</p>
+        <div class="kb-strip">
+          <div class="kb-item"><span class="kbd">P</span><span>Pencil</span></div>
+          <div class="kb-item"><span class="kbd">L</span><span>Line</span></div>
+          <div class="kb-item"><span class="kbd">R</span><span>Rect</span></div>
+          <div class="kb-item"><span class="kbd">E</span><span>Eraser</span></div>
+          <div class="kb-item"><span class="kbd">⇧</span><span>Constrain</span></div>
+          <div class="kb-item"><span class="kbd">Ctrl Z</span><span>Undo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guided instruction bar -->
+    <div class="guided-bar" id="guidedBar">
+      <span class="gb-step" id="gbStep">Step 1</span>
+      <p class="gb-text" id="gbText">Select a template to begin guided practice.</p>
+      <div class="gb-nav">
+        <button class="gb-btn" id="gbPrev" onclick="guidedStep(-1)" disabled>← Prev</button>
+        <button class="gb-btn primary" id="gbNext" onclick="guidedStep(1)" disabled>Next →</button>
+        <span class="gb-prog" id="gbProg"></span>
+      </div>
+    </div>
+
+    <!-- THE STUDIO (PROCREATE STYLE) -->
+    <div class="pro-board" id="proBoard" data-r data-d="2">
+      
+      <!-- Canvas Layer -->
+      <div class="pro-canvas-container">
+        <canvas id="proGrid" aria-hidden="true"></canvas>
+        <canvas id="proMain" aria-label="Drawing canvas"></canvas>
+        <canvas id="proPreview" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- UI Layer -->
+      <div class="pro-ui">
+        
+        <!-- Left Tools Panel -->
+        <div class="pro-tools-panel">
+          <button class="pro-tool active" id="st-pencil" data-tip="Pencil (P)" onclick="dSetTool('pencil')" aria-label="Pencil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          </button>
+          <button class="pro-tool" id="st-pen" data-tip="Ink Pen" onclick="dSetTool('pen')" aria-label="Pen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </button>
+          <button class="pro-tool" id="st-charcoal" data-tip="Charcoal" onclick="dSetTool('charcoal')" aria-label="Charcoal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20 L20 4"/><path d="M6 18 L9 15"/><path d="M8 20 L11 17"/></svg>
+          </button>
+          <button class="pro-tool" id="st-marker" data-tip="Marker" onclick="dSetTool('marker')" aria-label="Marker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l3.5 3.5L21 6l-3.5-3.5L3 17z"/><path d="M3 17l3.5 3.5"/></svg>
+          </button>
+
+          <div class="pro-divider"></div>
+
+          <button class="pro-tool" id="st-line" data-tip="Line (L)" onclick="dSetTool('line')" aria-label="Line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+          </button>
+          <button class="pro-tool" id="st-rect" data-tip="Rectangle (R)" onclick="dSetTool('rect')" aria-label="Rectangle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="0"/></svg>
+          </button>
+          <button class="pro-tool" id="st-circle" data-tip="Ellipse" onclick="dSetTool('circle')" aria-label="Ellipse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="7"/></svg>
+          </button>
+
+          <div class="pro-divider"></div>
+
+          <button class="pro-tool" id="st-eraser" data-tip="Eraser (E)" onclick="dSetTool('eraser')" aria-label="Eraser">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16l12.5-12.5a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9 20"/><path d="M6.5 17.5l4-4"/></svg>
+          </button>
+          
+          <div class="pro-divider"></div>
+          
+          <button class="pro-tool" onclick="undoDraw()" aria-label="Undo" title="Undo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button class="pro-tool" onclick="clearCanvas()" aria-label="Clear Canvas" title="Clear Canvas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e26b48" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+          <button class="pro-tool" onclick="saveDrawing()" aria-label="Save" title="Download Image">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+
+        </div>
+
+        <!-- Right Properties Panel -->
+        <div class="pro-props-panel">
+          
+          <!-- Sliders -->
+          <div class="pro-prop-group">
+            <span class="pro-label">Brush Size</span>
+            <div class="pro-slider-wrap">
+              <input type="range" class="pro-slider-thumb" id="brushSize" min="1" max="40" value="3" oninput="updateSize(this.value)">
+              <span class="pro-slider-val" id="sizeVal">3</span>
+            </div>
+          </div>
+
+          <div class="pro-prop-group">
+            <span class="pro-label">Opacity</span>
+            <div class="pro-slider-wrap">
+              <input type="range" class="pro-slider-thumb" id="brushOpacity" min="5" max="100" value="90" oninput="updateOpacity(this.value)">
+              <span class="pro-slider-val" id="opacVal">90%</span>
+            </div>
+          </div>
+
+          <!-- Color Swatches -->
+          <div class="pro-prop-group">
+            <span class="pro-label">Colour</span>
+            <div class="pro-color-grid">
+              <div class="pro-swatch active" style="background:#f4f6f4" onclick="dSetColor('#f4f6f4',this)" title="Paper White"></div>
+              <div class="pro-swatch" style="background:#c0c8c0" onclick="dSetColor('#c0c8c0',this)" title="Light Grey"></div>
+              <div class="pro-swatch" style="background:#828f82" onclick="dSetColor('#828f82',this)" title="Mid Grey"></div>
+              <div class="pro-swatch" style="background:#3a423a" onclick="dSetColor('#3a423a',this)" title="Dark Grey"></div>
+              <div class="pro-swatch" style="background:#161a16" onclick="dSetColor('#161a16',this)" title="Canvas Black"></div>
+              <div class="pro-swatch" style="background:#6e886d" onclick="dSetColor('#6e886d',this)" title="Sage Green"></div>
+              <div class="pro-swatch" style="background:#8da88c" onclick="dSetColor('#8da88c',this)" title="Light Sage"></div>
+              <div class="pro-swatch" style="background:#5b6b50" onclick="dSetColor('#5b6b50',this)" title="Muted Olive"></div>
+              <div class="pro-swatch" style="background:#2c4a7c" onclick="dSetColor('#2c4a7c',this)" title="Blueprint Blue"></div>
+              <div class="pro-swatch" style="background:#e8a068" onclick="dSetColor('#e8a068',this)" title="Warm Accent"></div>
+            </div>
+          </div>
+
+          <!-- Grid Selector -->
+          <div class="pro-prop-group">
+            <span class="pro-label">Perspective Grid</span>
+            <div class="pro-pill-grid">
+              <button class="pro-pill active" id="gc-none" onclick="dSetGrid('none',this)">None</button>
+              <button class="pro-pill" id="gc-1pp" onclick="dSetGrid('1pp',this)">1-Point</button>
+              <button class="pro-pill" id="gc-2pp" onclick="dSetGrid('2pp',this)">2-Point</button>
+              <button class="pro-pill" id="gc-iso" onclick="dSetGrid('iso',this)">Isometric</button>
+              <button class="pro-pill" id="gc-grid" onclick="dSetGrid('grid',this)">Flat</button>
+            </div>
+            <div class="pro-slider-wrap" style="margin-top:4px;">
+              <input type="range" class="pro-slider-thumb" id="gOp" min="5" max="70" value="22" oninput="updateGridOp(this.value)">
+              <span class="pro-slider-val" id="gridOpVal">22%</span>
+            </div>
+          </div>
+
+          <!-- Templates -->
+          <div class="pro-prop-group">
+            <span class="pro-label">Trace Templates</span>
+            <div class="tmpl-cards">
+              <button class="tcard2" id="tc-room" onclick="loadTmpl('room')">
+                <span class="tcard2-icon">🏠</span><span class="tcard2-label">1-Pt Room</span>
+              </button>
+              <button class="tcard2" id="tc-building" onclick="loadTmpl('building')">
+                <span class="tcard2-icon">🏢</span><span class="tcard2-label">2-Pt Bldg</span>
+              </button>
+              <button class="tcard2" id="tc-isobox" onclick="loadTmpl('isobox')">
+                <span class="tcard2-icon">📦</span><span class="tcard2-label">Isometric</span>
+              </button>
+              <button class="tcard2" id="tc-arch" onclick="loadTmpl('arch')">
+                <span class="tcard2-icon">🏛️</span><span class="tcard2-label">Archway</span>
+              </button>
+            </div>
+            <button onclick="loadTmpl(null)" style="padding:6px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.4);font-size:.58rem;letter-spacing:.1em;border-radius:6px;text-transform:uppercase;">Clear Template</button>
+          </div>
+
+        </div>
+      </div>
+      
+      <!-- Top Status Bar -->
+      <div class="pro-status">
+        <span><strong style="color:var(--sage-lt)" id="stTool">Pencil</strong></span>
+        <span style="opacity:0.3">|</span>
+        <span id="stGrid">No Grid</span>
+        <span style="opacity:0.3">|</span>
+        <span id="stCoords">x: 0, y: 0</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<div class="rl"></div>
+<section class="sec" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div style="margin-bottom:68px;">
+      <span class="label" data-r>Why Ray Arch Academy, Tambaram</span>
+      <h2 class="display" id="why-h" data-r data-d="1">Six reasons students<br>never look <em>elsewhere</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-c" data-r data-d="1">
+        <span class="wi" aria-hidden="true">🏛️</span>
+        <h4>Practicing Architects — Not Just Coaches</h4>
+        <p>Our founders actively build and design. Every concept taught is grounded in real practice — which is why our students understand architecture, not just the exam.</p>
+      </div>
+      <div class="why-c" data-r data-d="2">
+        <span class="wi" aria-hidden="true">🏆</span>
+        <h4>Proven Results — 130 to 148 Scores</h4>
+        <p>Consistent top NATA scores and admissions to SPA, CEPT, NIT, Crescent, Manipal, and more — year after year, batch after batch. Results, not promises.</p>
+      </div>
+      <div class="why-c" data-r data-d="3">
+        <span class="wi" aria-hidden="true">📖</span>
+        <h4>Complete Curriculum — Exam &amp; Career</h4>
+        <p>Full NATA syllabus plus professional software skills. You don't just clear the exam — you enter architecture college with a head start over every peer.</p>
+      </div>
+      <div class="why-c" data-r data-d="4">
+        <span class="wi" aria-hidden="true">👨‍👩‍👧</span>
+        <h4>Parent-Friendly — We Stay in Touch</h4>
+        <p>Regular progress updates over WhatsApp. Transparent fees with EMI. Open classes and direct access to the founders — no surprises, ever.</p>
+      </div>
+      <div class="why-c" data-r data-d="5">
+        <span class="wi" aria-hidden="true">⏱️</span>
+        <h4>Flexible Batches — Morning, Evening, Weekend</h4>
+        <p>Online and offline options. Morning, evening, and weekend slots to match your schedule. April 2026 batch now open — 4 seats remaining.</p>
+      </div>
+      <div class="why-c" data-r data-d="6">
+        <span class="wi" aria-hidden="true">👁️</span>
+        <h4>Small Batches — Every Student Matters</h4>
+        <p>We cap batch sizes deliberately. Your drawing gets personally critiqued. Your weak areas get targeted. Your growth gets tracked — not just your attendance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="rl"></div>
+<section class="sec faq-sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div>
+        <span class="label" data-r>Common Questions</span>
+        <h2 class="display" id="faq-h" data-r data-d="1" style="margin-bottom:52px;">Answered<br><em>clearly</em></h2>
+        <div class="faq-list" data-r data-d="2">
+          <div class="faq-item">
+            <div class="faq-q" onclick="tF(this)">
+              <h3>What is NATA and who should take it?</h3>
+              <span class="faq-tog" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-a">
+              <p>NATA (National Aptitude Test in Architecture) is conducted by the Council of Architecture to assess aptitude for B.Arch programs. Any student in Class 12 or above who wants to study architecture in India must clear NATA. It tests drawing, spatial reasoning, and mathematics.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="tF(this)">
+              <h3>How long does it take to crack NATA?</h3>
+              <span class="faq-tog" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-a">
+              <p>With dedicated coaching, 3–6 months is ideal for most students. If you're starting from scratch with no drawing background, 6 months is recommended. Students with some foundation can achieve strong scores in 3 months with our Intensive program. The April 2026 batch has options for all timelines.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="tF(this)">
+              <h3>Do you offer online NATA coaching?</h3>
+              <span class="faq-tog" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-a">
+              <p>Yes. We offer live online coaching via video sessions with the same curriculum and personal drawing critique as our in-person batches. Students from across Tamil Nadu and India attend our online programs.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="tF(this)">
+              <h3>What is the fee and is EMI available?</h3>
+              <span class="faq-tog" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-a">
+              <p>The Crash Course starts at ₹18,000, Intensive at ₹24,000, and Foundation at ₹38,000. EMI options are available for all programs from ₹6,400/month. We offer merit-based fee concessions for students with demonstrated aptitude. No hidden charges — ever.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="tF(this)">
+              <h3>Do I need prior drawing experience for NATA?</h3>
+              <span class="faq-tog" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-a">
+              <p>No prior drawing experience is required. Our Foundation program is designed specifically for complete beginners. Drawing aptitude is a skill — it can be taught and developed with the right guidance. Many of our 130+ scorers started with zero drawing background.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="tF(this)">
+              <h3>Can parents visit before enrolling?</h3>
+              <span class="faq-tog" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-a">
+              <p>Absolutely — we encourage it. Come in, meet the founders, and sit in on a trial class before making any commitment. Call or WhatsApp to schedule a visit at a time that suits you.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="tF(this)">
+              <h3>Where are you and how do I reach you?</h3>
+              <span class="faq-tog" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-a">
+              <p>We are located at Camproad, Tambaram, Chennai 600073 — easily accessible by train (Tambaram station) and road. WhatsApp us and we'll share exact directions and help you plan your visit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky CTA Box -->
+      <div data-r data-d="3">
+        <div class="faq-cta-box">
+          <span class="fcb-label">Next Batch — April 2026</span>
+          <h3 class="fcb-title">April 2026<br><em>batch open</em></h3>
+          <p class="fcb-body">Foundation, Intensive, Crash Course, and Software batches — all starting April 2026. Online and offline. Early enrollment gets priority scheduling and batch preference.</p>
+          <div class="fcb-seats">
+            <div class="fcb-dot"></div>
+            <p class="fcb-st">Only <strong>4 seats remaining</strong> in the April Foundation batch</p>
+          </div>
+          <div id="batchCountdownBox" style="padding:12px 16px;border:1px solid var(--rule);margin-bottom:24px;text-align:center;">
+            <span style="font-size:.62rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-40);display:block;margin-bottom:6px;">Batch starts in</span>
+            <span id="countdownFull" style="font-family:var(--f-d);font-size:1.3rem;font-weight:500;color:var(--sage);">—</span>
+          </div>
+          <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20crack%20NATA%202026%20and%20reserve%20a%20seat%20in%20the%20April%202026%20batch%20at%20Ray%20Arch%20Academy.%20Please%20share%20program%20options%2C%20fee%2C%20and%20schedule" target="_blank" class="btn-fcb" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Reserve Your April Seat
+          </a>
+          <a href="tel:+919176463826" class="btn-fcb-line">or call us directly</a>
+          <div class="fcb-phone">
+            <span class="fcb-ph-icon">📞</span>
+            <p class="fcb-ph-n"><a href="tel:+919176463826">+91 91764 63826</a> · <a href="tel:+916381273297">+91 63812 73297</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="rl"></div>
+<section class="sec" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div data-r>
+        <span class="label">Get In Touch</span>
+        <h2 class="c-big" id="contact-h">Your<br>architecture<br>story starts <em>here</em></h2>
+        <p class="body-copy" style="margin-bottom:38px;">Book a free consultation — no pressure, no commitment. Just an honest conversation about your goals, your timeline, and how we'll get you into your target college. Our founders take every call personally.</p>
+        <a href="https://wa.me/919176463826?text=Hi%2C%20I%20want%20to%20crack%20NATA%202026%20and%20get%20into%20a%20top%20architecture%20college.%20I%27d%20like%20to%20book%20a%20free%20consultation%20at%20Ray%20Arch%20Academy%2C%20Tambaram" target="_blank" class="wa-btn" rel="noopener">Chat on WhatsApp ↗</a>
+      </div>
+      <div class="ctiles" data-r data-d="2">
+        <a href="tel:+919176463826" class="ctile"><span class="ct-i" aria-hidden="true">↗</span><div class="ct-b"><h5>Call Us</h5><p>+91 91764 63826<br>+91 63812 73297</p></div></a>
+        <a href="mailto:info@raynata.in" class="ctile"><span class="ct-i" aria-hidden="true">↗</span><div class="ct-b"><h5>Email</h5><p>info@raynata.in</p></div></a>
+        <a href="https://maps.app.goo.gl/yrP6p4E8P5j1bpuZ6" target="_blank" class="ctile" rel="noopener"><span class="ct-i" aria-hidden="true">↗</span><div class="ct-b"><h5>Visit Us</h5><p>Camproad, Tambaram<br>Chennai 600073</p></div></a>
+        <a href="https://www.instagram.com/TheArchDuo" target="_blank" class="ctile" rel="noopener"><span class="ct-i" aria-hidden="true">↗</span><div class="ct-b"><h5>Instagram</h5><p>@TheArchDuo<br>Student work &amp; updates</p></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="ft-brand">
+        <span class="ft-logo">Ray Arch Academy</span>
+        <p>Chennai's most trusted NATA coaching institute. Taught by practicing architects in Tambaram. 100+ students placed in top colleges. April 2026 batch open — 4 seats remaining.</p>
+      </div>
+      <div class="ft-col">
+        <h6>Programs</h6>
+        <a href="#nata">NATA Foundation (6 months) — ₹38,000</a>
+        <a href="#nata">NATA Intensive (3 months) — ₹24,000</a>
+        <a href="#nata">NATA Crash Course — ₹18,000</a>
+        <a href="#nata">Portfolio Development — ₹12,000</a>
+      </div>
+      <div class="ft-col">
+        <h6>Software Training</h6>
+        <a href="#software">AutoCAD · Revit (BIM)</a>
+        <a href="#software">SketchUp · 3ds Max</a>
+        <a href="#software">Lumion · D5 Render</a>
+        <a href="#software">Rhino + Grasshopper</a>
+      </div>
+      <div class="ft-col">
+        <h6>Contact</h6>
+        <a href="tel:+919176463826">+91 91764 63826</a>
+        <a href="mailto:info@raynata.in">info@raynata.in</a>
+        <a href="https://maps.app.goo.gl/yrP6p4E8P5j1bpuZ6" target="_blank" rel="noopener">Camproad, Tambaram, Chennai</a>
+        <a href="https://www.instagram.com/TheArchDuo" target="_blank" rel="noopener">@TheArchDuo on Instagram</a>
+      </div>
+    </div>
+    <div class="ft-rule"></div>
+    <div class="ft-bot">
+      <p>© 2026 Ray Arch Academy, Tambaram, Chennai — All rights reserved</p>
+      <p>Best NATA Coaching in Chennai · Architecture Training · Tamil Nadu</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══ LOADER ══ */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('gone');
+    setTimeout(()=>{const l=document.getElementById('loader');if(l)l.remove();},1000);
+  },1700);
+});
+
+/* ══ URGENCY BANNER ══ */
+const ub=document.getElementById('urgencyBanner');
+const navEl=document.getElementById('mainNav');
+if(ub){
+  const ubH=ub.offsetHeight;
+  navEl.style.top=ubH+'px';
+  window.addEventListener('resize',()=>{navEl.style.top=ub.offsetHeight+'px';});
+}
+
+/* ══ BATCH COUNTDOWN ══ */
+function updateBatchCountdown(){
+  const batchDate=new Date('2026-04-01T00:00:00');
+  const now=new Date();
+  const diff=batchDate-now;
+  if(diff<=0){
+    const txt='Batch in progress';
+    const el1=document.getElementById('batchCountdown');
+    const el2=document.getElementById('countdownFull');
+    if(el1)el1.textContent=txt;
+    if(el2)el2.textContent=txt;
+    return;
+  }
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+  const shortTxt=`${days}d ${hours}h`;
+  const fullTxt=`${days} days · ${hours} hours · ${mins} mins`;
+  const el1=document.getElementById('batchCountdown');
+  const el2=document.getElementById('countdownFull');
+  if(el1)el1.textContent=shortTxt;
+  if(el2)el2.textContent=fullTxt;
+}
+updateBatchCountdown();
+setInterval(updateBatchCountdown,60000);
+
+/* ══ FLOAT CTA ══ */
+let floatShown=false;
+window.addEventListener('scroll',()=>{
+  if(!floatShown&&window.scrollY>400){
+    floatShown=true;
+    document.getElementById('floatClose').classList.add('show');
+  }
+},{ passive:true });
+function dismissFloat(){
+  document.getElementById('floatCta').style.display='none';
+  document.getElementById('floatClose').style.display='none';
+}
+
+/* ══ NAV ══ */
+const ham=document.getElementById('ham'),mob=document.getElementById('mob');
+ham.addEventListener('click',()=>{
+  const open=mob.classList.toggle('open');
+  ham.classList.toggle('open',open);
+  ham.setAttribute('aria-expanded',open);
+});
+function cM(){mob.classList.remove('open');ham.classList.remove('open');ham.setAttribute('aria-expanded','false');}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+/* ══ REVEAL ══ */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.07,rootMargin:'0px 0px -28px 0px'});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+
+/* ══ ACCORDION ══ */
+function tP(h){
+  const b=h.nextElementSibling,t=h.querySelector('.prog-tog'),o=b.classList.contains('open');
+  document.querySelectorAll('.prog-b').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.prog-tog').forEach(x=>x.classList.remove('open'));
+  if(!o){b.classList.add('open');t.classList.add('open');}
+}
+function tF(h){
+  const b=h.nextElementSibling,t=h.querySelector('.faq-tog'),o=b.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.faq-tog').forEach(x=>x.classList.remove('open'));
+  if(!o){b.classList.add('open');t.classList.add('open');}
+}
+
+/* ══ GALLERY ══ */
+const slides=document.querySelectorAll('.slide');
+const dotsWrap=document.getElementById('slideDots');
+let curSlide=0,slideTimer=null;
+function buildDots(){
+  dotsWrap.innerHTML='';
+  slides.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='sdot'+(i===0?' on':'');
+    d.setAttribute('role','tab');
+    d.setAttribute('aria-selected',i===0?'true':'false');
+    d.setAttribute('aria-label',`Go to slide ${i+1}`);
+    d.onclick=()=>goSlide(i);
+    dotsWrap.appendChild(d);
+  });
+}
+buildDots();
+function goSlide(n){
+  slides[curSlide].classList.remove('active');
+  slides[curSlide].classList.add('prev');
+  setTimeout(()=>slides[curSlide].classList.remove('prev'),1200);
+  dotsWrap.querySelectorAll('.sdot')[curSlide].classList.remove('on');
+  dotsWrap.querySelectorAll('.sdot')[curSlide].setAttribute('aria-selected','false');
+  curSlide=(n+slides.length)%slides.length;
+  slides[curSlide].classList.add('active');
+  dotsWrap.querySelectorAll('.sdot')[curSlide].classList.add('on');
+  dotsWrap.querySelectorAll('.sdot')[curSlide].setAttribute('aria-selected','true');
+  resetSlideTimer();
+}
+function moveSlide(d){goSlide(curSlide+d);}
+function resetSlideTimer(){clearInterval(slideTimer);slideTimer=setInterval(()=>goSlide(curSlide+1),5000);}
+resetSlideTimer();
+
+/* ══ PREDICTOR ══ */
+const pfAnswers={};
+function pfNext(step,val,btn){
+  btn.parentElement.querySelectorAll('.pf-opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  pfAnswers[step]=val;
+  const prog=Math.round(((step)/5)*100);
+  document.getElementById('pfProg').style.width=prog+'%';
+  setTimeout(()=>{
+    document.getElementById('pfs'+step).classList.remove('active');
+    document.getElementById('pfs'+(step+1)).classList.add('active');
+  },320);
+}
+function pfShowResult(){
+  const name=document.getElementById('pfName').value.trim()||'there';
+  const phone=document.getElementById('pfPhone').value.trim();
+  let score=0;
+  const timeMap={'6+ months':35,'3-6 months':25,'1-3 months':15,'Under 1 month':8};
+  const prepMap={'Starting fresh':0,'Self-studying':10,'Some coaching':20,'Advanced':30};
+  const challengeMap={'Drawing':0,'Mathematics':5,'Spatial':5,'All areas':0};
+  const targetBonus={'NIT/SPA/CEPT':0,'TN Government':5,'Private college':10,'Undecided':5};
+  score+=(timeMap[pfAnswers[1]]||15);
+  score+=(prepMap[pfAnswers[2]]||0);
+  score+=(challengeMap[pfAnswers[3]]||0);
+  score+=(targetBonus[pfAnswers[4]]||0);
+  score=Math.min(92,Math.max(22,score));
+
+  let prog,msg,range,pricing;
+  if(pfAnswers[1]==='Under 1 month'){
+    prog='NATA Crash Course (1-month) — ₹18,000';
+    msg=`${name}, a focused sprint is exactly what you need right now.`;
+    range='Final Push Needed';pricing='₹18,000 · No EMI';
+  } else if(pfAnswers[2]==='Starting fresh'||pfAnswers[2]==='Self-studying'){
+    prog='NATA Foundation (6-month) — ₹38,000';
+    msg=`${name}, a structured foundation will unlock your full potential.`;
+    range='Strong Potential — Needs Foundation';pricing='₹38,000 · EMI from ₹6,400/mo';
+  } else if(score>55){
+    prog='NATA Intensive (3-month) — ₹24,000';
+    msg=`${name}, you're on track — the Intensive will push you to 130+.`;
+    range='Intermediate — Ready to Accelerate';pricing='₹24,000 · EMI from ₹8,000/mo';
+  } else {
+    prog='NATA Foundation (6-month) — ₹38,000';
+    msg=`${name}, with the right guidance your target college is absolutely achievable.`;
+    range='Early Stage — Full Potential Ahead';pricing='₹38,000 · EMI from ₹6,400/mo';
+  }
+  document.getElementById('pfrScore').textContent=score;
+  document.getElementById('pfrRange').textContent='Readiness Index — '+range;
+  document.getElementById('pfrMsg').textContent=msg;
+  document.getElementById('pfrProg').innerHTML=`<strong>Recommended Program:</strong> ${prog}<br><span style="font-size:.72rem;color:rgba(244,246,244,.5);">${pricing} · April 2026 batch</span>`;
+
+  const waMsg=encodeURIComponent(`Hi, I'm ${name}. I completed the NATA readiness assessment. Score: ${score}/100. Recommended: "${prog}". Target: ${pfAnswers[4]||'a good college'}. ${phone?'Ph: '+phone+'.':''} I'd like to book a free consultation.`);
+  document.getElementById('pfrWaBtn').href=`https://wa.me/919176463826?text=${waMsg}`;
+  document.getElementById('pfProg').style.width='100%';
+  document.getElementById('pfs5').classList.remove('active');
+  document.getElementById('pfs_result').classList.add('active');
+}
+
+/* ══ MOCK TEST ══ */
+const QB={
+  easy:[
+    {cat:'Drawing',q:'A cube has been unfolded. How many faces does a cube have?',opts:['4','5','6','8'],ans:2,exp:'A cube has 6 faces.'},
+    {cat:'Spatial',q:'If you rotate a square 45°, what shape does it most resemble?',opts:['Rectangle','Diamond / Rhombus','Hexagon','Pentagon'],ans:1,exp:'Rotating a square 45° makes it appear as a diamond.'},
+    {cat:'Maths',q:'A circular room has a diameter of 10 m. What is the area (π ≈ 3.14)?',opts:['31.4 m²','78.5 m²','62.8 m²','100 m²'],ans:1,exp:'Area = π × r² = 3.14 × 5² = 78.5 m².'},
+    {cat:'Drawing',q:'Which principle means visual weight is equally distributed on both sides?',opts:['Rhythm','Symmetry','Proportion','Emphasis'],ans:1,exp:'Symmetry is the equal distribution of visual weight.'},
+    {cat:'Spatial',q:'A floor is 3 m high and each step is 15 cm. How many steps are needed?',opts:['15','20','25','30'],ans:1,exp:'300 cm ÷ 15 cm = 20 steps.'},
+    {cat:'Maths',q:'Scale 1:100. A wall is 5 cm on the drawing. What is its actual length?',opts:['5 m','50 m','0.5 m','500 m'],ans:0,exp:'5 cm × 100 = 500 cm = 5 m.'},
+    {cat:'Drawing',q:'In perspective drawing, where do parallel lines appear to converge?',opts:['Ground line','Station point','Vanishing point','Picture plane'],ans:2,exp:'Lines meet at the vanishing point.'},
+    {cat:'Spatial',q:'A room is 6 m × 4 m. How many 0.5 × 0.5 m tiles cover the floor?',opts:['96','48','192','24'],ans:0,exp:'Area 24 m². Tile 0.25 m². 24 ÷ 0.25 = 96.'},
+    {cat:'Maths',q:'The golden ratio φ is approximately equal to which value?',opts:['1.414','1.618','2.718','3.14'],ans:1,exp:'φ ≈ 1.618.'},
+    {cat:'Drawing',q:'Which line represents a wall cut by a section plane?',opts:['Dashed thin','Continuous thin','Continuous thick','Dot-dash'],ans:2,exp:'Cut elements use a continuous thick line.'},
+  ],
+  medium:[
+    {cat:'Drawing',q:'In a 2-point perspective drawing, how many vanishing points are used?',opts:['1','2','3','4'],ans:1,exp:'It uses 2 vanishing points on the horizon.'},
+    {cat:'Spatial',q:'A rectangular prism has dimensions 4×3×2 m. What is its total surface area?',opts:['52 m²','24 m²','36 m²','48 m²'],ans:0,exp:'SA = 2(12 + 8 + 6) = 52 m².'},
+    {cat:'Maths',q:'If a building casts a shadow of 15 m when the sun is at 45°, what is the height?',opts:['10 m','15 m','20 m','30 m'],ans:1,exp:'At 45°, height equals shadow length.'},
+    {cat:'Drawing',q:'Which element refers to the relationship between different parts?',opts:['Texture','Proportion','Hue','Value'],ans:1,exp:'Proportion is the size relationship.'},
+    {cat:'Spatial',q:'How many edges does a rectangular cuboid have?',opts:['8','10','12','16'],ans:2,exp:'It has 12 edges.'},
+    {cat:'Maths',q:'A column has a circular radius of 0.3 m. What is its area? (π ≈ 3.14)',opts:['0.283 m²','0.942 m²','0.565 m²','0.188 m²'],ans:0,exp:'A = π × 0.3² ≈ 0.283 m².'},
+    {cat:'Drawing',q:'Which drawing shows a building sliced vertically?',opts:['Plan','Section','Perspective','Isometric'],ans:1,exp:'A section is a vertical cut.'},
+    {cat:'Spatial',q:'A staircase with 12 steps, each 180 mm high. Total height?',opts:['1.8 m','2.16 m','2.4 m','1.44 m'],ans:1,exp:'12 × 180 mm = 2160 mm = 2.16 m.'},
+    {cat:'Maths',q:'If a room is 5×4 m and carpet costs ₹350/m², total cost?',opts:['₹5,600','₹7,000','₹6,300','₹8,400'],ans:1,exp:'20 m² × 350 = ₹7,000.'},
+    {cat:'Drawing',q:'The line separating sky from ground in perspective is?',opts:['Ground line','Centre line','Horizon line','Picture plane'],ans:2,exp:'It is the horizon line.'},
+  ],
+  hard:[
+    {cat:'Spatial',q:'A cone has base radius 3 m, height 4 m. Slant height?',opts:['5 m','6 m','7 m','4.5 m'],ans:0,exp:'√(3² + 4²) = 5 m.'},
+    {cat:'Maths',q:'Scale 1:50. Door is 4 cm tall on plan. Actual height?',opts:['1.5 m','2 m','2.5 m','3 m'],ans:1,exp:'4 cm × 50 = 200 cm = 2 m.'},
+    {cat:'Drawing',q:'Which drawing shows all four walls unfolded flat?',opts:['Ceiling plan','Interior elevation','Developed elevation','Axonometric'],ans:2,exp:'Developed elevation lays walls flat.'},
+    {cat:'Spatial',q:'Fold a regular hexagon in half. Resulting shape?',opts:['Triangle','Pentagon','Trapezoid','Rectangle'],ans:2,exp:'It forms a trapezoid.'},
+    {cat:'Maths',q:'Semicircular window, diameter 2 m. Area? (π ≈ 3.14)',opts:['1.57 m²','3.14 m²','6.28 m²','0.785 m²'],ans:0,exp:'Full circle 3.14. Half = 1.57 m².'},
+    {cat:'Drawing',q:'"NTS" in a title block means?',opts:['North To South','Not To Scale','New Standard','None To Show'],ans:1,exp:'Not To Scale.'},
+    {cat:'Spatial',q:'Square pyramid, base 6×6 m, 4 triangular faces. How many vertices?',opts:['4','5','6','8'],ans:1,exp:'4 base + 1 apex = 5.'},
+    {cat:'Maths',q:'FAR is 2.5, plot area 400 m². Max built-up area?',opts:['600 m²','800 m²','1000 m²','1200 m²'],ans:2,exp:'2.5 × 400 = 1000 m².'},
+    {cat:'Drawing',q:'Shade technique using parallel lines?',opts:['Stippling','Hatching','Scumbling','Blending'],ans:1,exp:'Hatching uses parallel lines.'},
+    {cat:'Spatial',q:'L-shape floor: outer 10×8 m minus 4×3 m corner. Area?',opts:['68 m²','80 m²','62 m²','72 m²'],ans:0,exp:'80 - 12 = 68 m².'},
+  ]
+};
+
+let curDiff='easy',curQ=0,answers=[],timerInt=null,totalSec=900;
+let activeQs=QB.easy;
+
+function setDiff(d,btn){
+  if(timerInt)return;
+  curDiff=d;activeQs=QB[d];
+  document.querySelectorAll('.diff-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+  btn.classList.add('active');btn.setAttribute('aria-pressed','true');
+  document.getElementById('diffBadge').textContent=d.charAt(0).toUpperCase()+d.slice(1);
+  document.getElementById('diffLabel').textContent=d.charAt(0).toUpperCase()+d.slice(1);
+}
+function startTest(){
+  document.getElementById('scIntro').classList.remove('active');
+  document.getElementById('scQ').classList.add('active');
+  answers=new Array(10).fill(null);curQ=0;totalSec=900;
+  renderQ();
+  timerInt=setInterval(()=>{totalSec--;updateTimer();if(totalSec<=0){clearInterval(timerInt);showResult();}},1000);
+  buildQDots();
+}
+function updateTimer(){
+  const m=Math.floor(totalSec/60).toString().padStart(2,'0');
+  const s=(totalSec%60).toString().padStart(2,'0');
+  document.getElementById('timerDisplay').textContent=m+':'+s;
+  if(totalSec<60)document.getElementById('timerDisplay').style.color='#c14040';
+}
+function buildQDots(){
+  const c=document.getElementById('qDots');c.innerHTML='';
+  activeQs.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='q-dot'+(i===curQ?' active':'');
+    d.setAttribute('role','tab');c.appendChild(d);
+  });
+}
+function renderQ(){
+  const q=activeQs[curQ];
+  document.getElementById('qNum').textContent=`Question ${curQ+1} of 10`;
+  document.getElementById('qCat').textContent=q.cat;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('progressFill').style.width=((curQ+1)/10*100)+'%';
+  const oc=document.getElementById('optContainer');oc.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(answers[curQ]===i?' selected':'');
+    btn.innerHTML=`<span class="opt-l">${String.fromCharCode(65+i)}</span>${o}`;
+    btn.setAttribute('role','listitem');
+    btn.onclick=()=>selectOpt(i);
+    oc.appendChild(btn);
+  });
+  document.getElementById('btnPrev').disabled=curQ===0;
+  document.getElementById('btnNext').textContent=curQ===9?'Submit ✓':'Next →';
+  buildQDots();
+  const ds=document.querySelectorAll('.q-dot');
+  answers.forEach((a,i)=>{if(a!==null&&ds[i])ds[i].classList.add('done');});
+  if(ds[curQ])ds[curQ].classList.add('active');
+}
+function selectOpt(i){
+  answers[curQ]=i;
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.className='opt'+(j===i?' selected':'');});
+  const ds=document.querySelectorAll('.q-dot');
+  if(ds[curQ])ds[curQ].classList.add('done');
+}
+function nextQ(){if(curQ<9){curQ++;renderQ();}else{clearInterval(timerInt);showResult();}}
+function prevQ(){if(curQ>0){curQ--;renderQ();}}
+
+function showResult(){
+  document.getElementById('scQ').classList.remove('active');
+  document.getElementById('scResult').classList.add('active');
+  let correct=0;
+  answers.forEach((a,i)=>{if(a===activeQs[i].ans)correct++;});
+  const pct=Math.round(correct/10*100);
+  const used=900-totalSec;
+  document.getElementById('rbCorrect').textContent=correct;
+  document.getElementById('rbWrong').textContent=10-correct;
+  document.getElementById('rbTime').textContent=used+'s';
+  document.getElementById('resultSub').textContent=`You answered ${correct} out of 10 correctly on the ${curDiff} test.`;
+
+  let resultMsg,rfTitle,rfSub,waText;
+  if(pct>=80){
+    resultMsg='Outstanding — you have real architecture aptitude.';
+    rfTitle='You\'re ready for the next level.';
+    rfSub='Your score shows strong aptitude. Our coaches will help you target 140+ and get into your dream college. First consultation is completely free.';
+    waText=`Hi, I scored ${pct}% (${correct}/10) on the ${curDiff} NATA mock test. I want to target 140+ and get into a top college.`;
+  } else if(pct>=60){
+    resultMsg='Solid effort — you have real potential.';
+    rfTitle='The right program will take you to 130+.';
+    rfSub='You\'re on the right track. Our coaches will identify your exact gaps and build a targeted plan for the April 2026 batch.';
+    waText=`Hi, I scored ${pct}% on the ${curDiff} mock test. Can I book a free consultation for the April batch?`;
+  } else if(pct>=40){
+    resultMsg='Good start — the real work begins here.';
+    rfTitle='The right coaching changes everything.';
+    rfSub='Students who start at your level and join our Foundation program consistently achieve 120+ with dedicated effort. Let\'s talk.';
+    waText=`Hi, I scored ${pct}% on the NATA mock test. I need guidance to crack NATA 2026. Can I book a free consultation?`;
+  } else {
+    resultMsg='Everyone starts somewhere.';
+    rfTitle='This is exactly where we start.';
+    rfSub='Every student who scored below 40% in their first attempt and joined our Foundation program has gone on to crack NATA. We\'d love to be part of your story.';
+    waText=`Hi, I took the NATA mock test and need to start from scratch. Can I book a free consultation?`;
+  }
+
+  document.getElementById('resultMsg').textContent=resultMsg;
+  document.getElementById('rfTitle').textContent=rfTitle;
+  document.getElementById('rfSub').textContent=rfSub;
+  document.getElementById('resWaBtn').href='https://wa.me/919176463826?text='+encodeURIComponent(waText);
+  document.getElementById('resultPct').innerHTML=pct+'<span>%</span>';
+
+  setTimeout(()=>{
+    const fill=document.getElementById('ringFill');
+    const circ=2*Math.PI*60;
+    fill.style.strokeDasharray=circ;
+    fill.style.strokeDashoffset=circ-(circ*pct/100);
+  },200);
+  document.getElementById('progressFill').style.width='100%';
+
+  const ec=document.getElementById('expContainer');ec.innerHTML='';
+  activeQs.forEach((q,i)=>{
+    const isCorrect=answers[i]===q.ans;
+    const div=document.createElement('div');
+    div.className='exp-item';
+    div.innerHTML=`<strong>Q${i+1}. ${q.q}</strong><br>
+    Your answer: <span class="${isCorrect?'exp-correct':''}">${answers[i]!==null?q.opts[answers[i]]:'Not answered'}</span>
+    ${!isCorrect?` · Correct: <span class="exp-correct">${q.opts[q.ans]}</span>`:''}
+    <br>${q.exp}`;
+    ec.appendChild(div);
+  });
+}
+function retryTest(){
+  clearInterval(timerInt);timerInt=null;totalSec=900;
+  document.getElementById('timerDisplay').textContent='15:00';
+  document.getElementById('timerDisplay').style.color='var(--sage-dk)';
+  document.getElementById('progressFill').style.width='0%';
+  const fill=document.getElementById('ringFill');
+  fill.style.strokeDashoffset=376;
+  document.getElementById('scResult').classList.remove('active');
+  document.getElementById('scIntro').classList.add('active');
+}
+
+/* ═════════════════════════════════════════════════
+   PRO DRAWING STUDIO ENGINE (APPLE PROCREATE VIBE)
+═════════════════════════════════════════════════ */
+(function(){
+const DC=document.getElementById('proMain');
+const GC=document.getElementById('proGrid');
+const PV=document.getElementById('proPreview');
+if(!DC||!GC||!PV)return;
+
+// Use willReadFrequently to prevent performance warnings on modern browsers
+const cx=DC.getContext('2d', { willReadFrequently: true });
+const gx=GC.getContext('2d', { willReadFrequently: true });
+const px=PV.getContext('2d', { willReadFrequently: true });
+
+let tool='pencil', color='#f4f6f4', sz=3, op=0.9;
+let drawing=false, shiftDown=false;
+let points=[]; // Stroke smoothing array
+let hist=[], redos=[], MAX_HIST=60;
+let curGrid='none', ga=0.22, activeTmpl=null, guidedIdx=0;
+let startPos={x:0,y:0};
+
+/* Resize properly to fill the container */
+function resize(){
+  const wrap=DC.parentElement;
+  const w=wrap.offsetWidth;
+  const h=wrap.offsetHeight; // Fill the parent perfectly
+  const saved=hist.length?hist[hist.length-1]:null;
+  
+  [DC,GC,PV].forEach(c=>{c.width=w;c.height=h;});
+  cx.fillStyle='#161a16'; // Deep slate dark base
+  cx.fillRect(0,0,w,h);
+  
+  if(saved){
+    const i=new Image();
+    i.src=saved;
+    i.onload=()=>cx.drawImage(i,0,0);
+  }
+  drawGrid();
+}
+// Init sizing
+setTimeout(resize, 100);
+window.addEventListener('resize',()=>setTimeout(resize, 120));
+
+function doSnap(){
+  hist.push(DC.toDataURL());
+  if(hist.length>MAX_HIST)hist.shift();
+  redos=[];
+}
+doSnap();
+
+// Unified pointer position handling
+function gpos(e){
+  const r=DC.getBoundingClientRect();
+  const scx=DC.width/r.width, scy=DC.height/r.height;
+  // Fallback for touch if needed, but PointerEvents handle touch automatically
+  if(e.touches && e.touches.length > 0){
+    return {x:(e.touches[0].clientX-r.left)*scx, y:(e.touches[0].clientY-r.top)*scy, pressure: 1};
+  }
+  return {
+    x: (e.clientX-r.left)*scx, 
+    y: (e.clientY-r.top)*scy,
+    pressure: e.pressure && e.pointerType !== 'mouse' ? e.pressure : 1
+  };
+}
+
+function constrain(x0,y0,x1,y1){
+  const dx=x1-x0,dy=y1-y0;
+  const angle=Math.round(Math.atan2(dy,dx)*4/Math.PI)*Math.PI/4;
+  const len=Math.sqrt(dx*dx+dy*dy);
+  return{x:x0+len*Math.cos(angle),y:y0+len*Math.sin(angle)};
+}
+
+function applyStroke(ctxToApply, pressure = 1){
+  ctxToApply.lineJoin='round';
+  ctxToApply.lineCap='round';
+  
+  // Pressure modulation (simulates Apple Pencil if supported)
+  let pMod = tool === 'pencil' ? 0.5 + (pressure * 0.8) : 1; 
+
+  if(tool==='eraser'){
+    ctxToApply.globalCompositeOperation='destination-out';
+    ctxToApply.strokeStyle='rgba(0,0,0,1)';
+    ctxToApply.lineWidth=sz*5*pMod;
+    ctxToApply.globalAlpha=1;
+  }else{
+    ctxToApply.globalCompositeOperation='source-over';
+    ctxToApply.strokeStyle=color;
+    
+    let a = op;
+    if (tool==='charcoal') a = op * 0.18 * pMod;
+    if (tool==='marker') a = op * 0.5;
+    if (tool==='pencil' && pressure < 1) a = op * (0.4 + pressure * 0.6);
+
+    ctxToApply.globalAlpha = a;
+    
+    let w = sz;
+    if (tool==='pen') w = sz * 0.6 * pMod;
+    if (tool==='marker') w = sz * 2.8;
+    if (tool==='charcoal') w = sz * 2.2 * pMod;
+    if (tool==='pencil') w = sz * pMod;
+    
+    ctxToApply.lineWidth = w;
+  }
+}
+
+/* 
+  BUTTERY SMOOTH QUADRATIC CURVE ALGORITHM
+  Draws the stroke continuously on the preview canvas for zero lag.
+*/
+function drawSmoothPath(ctxToDraw) {
+  if (points.length < 2) return;
+  
+  // We use average pressure for the stroke (or you can map pressure per segment)
+  let avgPressure = points[points.length-1].pressure || 1;
+  applyStroke(ctxToDraw, avgPressure);
+  
+  ctxToDraw.beginPath();
+  ctxToDraw.moveTo(points[0].x, points[0].y);
+  
+  if (points.length === 2) {
+     ctxToDraw.lineTo(points[1].x, points[1].y);
+  } else {
+     for (let i = 1; i < points.length - 2; i++) {
+        let xc = (points[i].x + points[i + 1].x) / 2;
+        let yc = (points[i].y + points[i + 1].y) / 2;
+        ctxToDraw.quadraticCurveTo(points[i].x, points[i].y, xc, yc);
+     }
+     ctxToDraw.quadraticCurveTo(
+        points[points.length-2].x, points[points.length-2].y, 
+        points[points.length-1].x, points[points.length-1].y
+     );
+  }
+  ctxToDraw.stroke();
+  
+  // Add some texture for charcoal
+  if(tool==='charcoal' && points.length > 2){
+     let lx = points[points.length-1].x;
+     let ly = points[points.length-1].y;
+     for(let i=0;i<4;i++){
+        ctxToDraw.beginPath();
+        ctxToDraw.arc(lx+(Math.random()-0.5)*sz*2.5, ly+(Math.random()-0.5)*sz*2.5, Math.random()*sz*0.5, 0, Math.PI*2);
+        ctxToDraw.fillStyle=color;
+        ctxToDraw.globalAlpha=op*0.05;
+        ctxToDraw.fill();
+     }
+  }
+  ctxToDraw.globalAlpha=1;
+  ctxToDraw.globalCompositeOperation='source-over';
+}
+
+function onDown(e){
+  e.preventDefault();
+  const p = gpos(e);
+  startPos = {x: p.x, y: p.y};
+  points = [p];
+  drawing=true;
+  
+  // If it's a simple tap/dot, draw it immediately
+  applyStroke(cx, p.pressure);
+  cx.beginPath();
+  cx.arc(p.x, p.y, cx.lineWidth/4, 0, Math.PI*2);
+  cx.fillStyle = cx.strokeStyle;
+  cx.fill();
+}
+
+function onMove(e){
+  e.preventDefault();
+  const p = gpos(e);
+  let ex=p.x, ey=p.y;
+  
+  const stC=document.getElementById('stCoords');
+  if(stC)stC.textContent=`x: ${Math.round(ex)}, y: ${Math.round(ey)}`;
+  
+  if(!drawing) return;
+
+  if(['pencil','pen','charcoal','marker','eraser'].includes(tool)){
+    points.push(p);
+    px.clearRect(0,0,PV.width,PV.height);
+    drawSmoothPath(px); // Render onto preview for smooth immediate feedback
+  } else {
+    // Shape tools (Line, Rect, Circle)
+    if(shiftDown){
+      const c = constrain(startPos.x, startPos.y, ex, ey);
+      ex=c.x; ey=c.y;
+    }
+    px.clearRect(0,0,PV.width,PV.height);
+    applyStroke(px);
+    px.beginPath();
+    if(tool==='line'){
+      px.moveTo(startPos.x, startPos.y); px.lineTo(ex, ey);
+    }else if(tool==='rect'){
+      px.strokeRect(startPos.x, startPos.y, ex-startPos.x, ey-startPos.y);
+    }else if(tool==='circle'){
+      const rX=Math.abs(ex-startPos.x)/2, rY=Math.abs(ey-startPos.y)/2;
+      px.ellipse((startPos.x+ex)/2, (startPos.y+ey)/2, Math.max(rX,1), Math.max(rY,1), 0, 0, Math.PI*2);
+    }
+    px.stroke();
+    px.globalAlpha=1;
+  }
+}
+
+function onUp(e){
+  if(!drawing) return;
+  drawing=false;
+  
+  const p = gpos(e);
+  let ex=p.x, ey=p.y;
+
+  if(['pencil','pen','charcoal','marker','eraser'].includes(tool)){
+    points.push(p);
+    drawSmoothPath(cx); // Bake onto main canvas
+    px.clearRect(0,0,PV.width,PV.height);
+    doSnap();
+  } else {
+    if(shiftDown){
+      const c = constrain(startPos.x, startPos.y, ex, ey);
+      ex=c.x; ey=c.y;
+    }
+    applyStroke(cx);
+    cx.beginPath();
+    if(tool==='line'){
+      cx.moveTo(startPos.x, startPos.y); cx.lineTo(ex, ey);
+    }else if(tool==='rect'){
+      cx.strokeRect(startPos.x, startPos.y, ex-startPos.x, ey-startPos.y);
+    }else if(tool==='circle'){
+      const rX=Math.abs(ex-startPos.x)/2, rY=Math.abs(ey-startPos.y)/2;
+      cx.ellipse((startPos.x+ex)/2, (startPos.y+ey)/2, Math.max(rX,1), Math.max(rY,1), 0, 0, Math.PI*2);
+    }
+    cx.stroke();
+    cx.globalAlpha=1;
+    cx.globalCompositeOperation='source-over';
+    px.clearRect(0,0,PV.width,PV.height);
+    doSnap();
+  }
+}
+
+// Using PointerEvents for better Stylus/Apple Pencil support natively
+DC.addEventListener('pointerdown', onDown);
+DC.addEventListener('pointermove', onMove);
+DC.addEventListener('pointerup', onUp);
+DC.addEventListener('pointerleave', ()=>{
+  if(drawing){
+    drawing=false;
+    if(['pencil','pen','charcoal','marker','eraser'].includes(tool)){
+       drawSmoothPath(cx);
+    }
+    px.clearRect(0,0,PV.width,PV.height);
+    doSnap();
+  }
+});
+// Prevent touch gestures inside canvas
+DC.addEventListener('touchstart', e => e.preventDefault(), {passive:false});
+DC.addEventListener('touchmove', e => e.preventDefault(), {passive:false});
+
+window.addEventListener('keydown',function(e){
+  if(e.key==='Shift')shiftDown=true;
+  const tag=document.activeElement.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+  if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault(); undoDraw();}
+  if((e.ctrlKey||e.metaKey)&&(e.key==='y'||e.key==='Z')){e.preventDefault(); redoDraw();}
+  if(e.key==='p'||e.key==='P')dSetTool('pencil');
+  if(e.key==='l'||e.key==='L')dSetTool('line');
+  if(e.key==='r'||e.key==='R')dSetTool('rect');
+  if(e.key==='e'||e.key==='E')dSetTool('eraser');
+  if(e.key==='['){sz=Math.max(1,sz-1);updateSize(sz);}
+  if(e.key===']'){sz=Math.min(40,sz+1);updateSize(sz);}
+});
+window.addEventListener('keyup',function(e){if(e.key==='Shift')shiftDown=false;});
+
+function drawGrid(){
+  const w=GC.width, h=GC.height;
+  gx.clearRect(0,0,w,h);
+  if(curGrid==='none')return;
+
+  function lc(a){return 'rgba(255,255,255,'+(ga*a*0.6)+')';} // Clean white semi-transparent
+  function ac(a){return 'rgba(141,168,140,'+(Math.min(ga*a,0.95))+')';} // Sage accent
+  
+  function line(x1,y1,x2,y2,style,width){
+    gx.strokeStyle=style; gx.lineWidth=width;
+    gx.beginPath(); gx.moveTo(x1,y1); gx.lineTo(x2,y2); gx.stroke();
+  }
+  function extLine(px,py,tx,ty,style,width){
+    const dx=tx-px, dy=ty-py;
+    let tVals=[];
+    if(Math.abs(dx)>0.001){tVals.push(-px/dx); tVals.push((w-px)/dx);}
+    if(Math.abs(dy)>0.001){tVals.push(-py/dy); tVals.push((h-py)/dy);}
+    const pts=tVals.map(t=>({x:px+t*dx, y:py+t*dy})).filter(p=>p.x>=-1 && p.x<=w+1 && p.y>=-1 && p.y<=h+1);
+    if(pts.length>=2){
+      gx.strokeStyle=style; gx.lineWidth=width;
+      gx.beginPath(); gx.moveTo(pts[0].x,pts[0].y); gx.lineTo(pts[pts.length-1].x,pts[pts.length-1].y); gx.stroke();
+    }
+  }
+
+  if(curGrid==='1pp'){
+    const vpX=Math.round(w/2), vpY=Math.round(h*0.40);
+    line(0,vpY,w,vpY,ac(2.5),1.2);
+    gx.fillStyle=ac(3);gx.beginPath();gx.arc(vpX,vpY,4.5,0,Math.PI*2);gx.fill();
+    gx.setLineDash([]);
+    for(let i=0;i<=12;i++){
+      const bx=Math.round((i/12)*w);
+      line(vpX,vpY,bx,h,lc(1),0.55);
+      line(vpX,vpY,bx,0,lc(0.6),0.35);
+    }
+    for(let k=1;k<=8;k++){
+      const t=k/8, fy=vpY+(h-vpY)*t, rx=vpX*(1-t), lx2=vpX+(w-vpX)*(t);
+      line(rx,fy,lx2,fy,lc(k===8?1.4:0.9),k===8?0.7:0.45);
+    }
+    for(let k=1;k<=4;k++){
+      const t=k/5, cy=vpY*(1-t);
+      line(0,cy,w,cy,lc(0.5),0.3);
+    }
+    for(let i=1;i<12;i++){
+      const x=Math.round((i/12)*w);
+      line(x,0,x,h,lc(0.4),0.3);
+    }
+    gx.fillStyle=ac(3);gx.font='bold 10px Jost,sans-serif';gx.textBaseline='bottom';
+    gx.fillText('VP',vpX+7,vpY-6);
+    gx.fillStyle=lc(1.8);gx.fillText('HORIZON LINE',8,vpY-4);
+
+  }else if(curGrid==='2pp'){
+    const vpY=Math.round(h*0.40), vpL={x:-w*0.25,y:vpY}, vpR={x:w*1.25,y:vpY};
+    line(0,vpY,w,vpY,ac(2.5),1.2);
+    const anchorXs=[];
+    for(let i=0;i<=9;i++) anchorXs.push(Math.round(w*0.05+i*(w*0.90/9)));
+    gx.setLineDash([]);
+    for(const ax of anchorXs){
+      extLine(vpL.x,vpL.y,ax,0,lc(0.7),0.4);
+      extLine(vpL.x,vpL.y,ax,h,lc(1),0.55);
+      extLine(vpR.x,vpR.y,ax,0,lc(0.7),0.4);
+      extLine(vpR.x,vpR.y,ax,h,lc(1),0.55);
+    }
+    for(let k=1;k<=6;k++){
+      const yB=vpY+(h-vpY)*(k/6);
+      extLine(vpL.x,vpL.y,w*0.5,yB,lc(0.65),0.4);
+      extLine(vpR.x,vpR.y,w*0.5,yB,lc(0.65),0.4);
+      const yA=vpY*(1-k/8);
+      extLine(vpL.x,vpL.y,w*0.5,yA,lc(0.4),0.3);
+      extLine(vpR.x,vpR.y,w*0.5,yA,lc(0.4),0.3);
+    }
+    for(let i=1;i<10;i++){
+      const x=Math.round((i/10)*w);
+      line(x,0,x,h,lc(0.35),0.3);
+    }
+    gx.fillStyle=ac(3);gx.font='bold 10px Jost,sans-serif';gx.textBaseline='bottom';
+    gx.fillText('VPL',4,vpY-5);
+    gx.fillText('VPR',w-28,vpY-5);
+    gx.fillStyle=lc(1.8);gx.fillText('HORIZON LINE',w/2-36,vpY-4);
+
+  }else if(curGrid==='iso'){
+    const step=Math.max(20,Math.round(w/28)), sinA=0.5, cosA=0.866, slope=0.577;
+    gx.setLineDash([]);
+    const dx=step*cosA*2, startX0=-(Math.ceil(h*slope/dx)+2)*dx;
+    for(let x=startX0;x<w+dx;x+=dx) line(Math.round(x),0,Math.round(x),h,lc(0.9),0.5);
+    const dy30=step, startYL=-(Math.ceil(w*slope/dy30)+2)*dy30;
+    for(let y=startYL;y<h+dy30*2;y+=dy30){
+      extLine(0,y,cosA*100,y-sinA*100,lc(0.9),0.5);
+      extLine(w,y,w-cosA*100,y-sinA*100,lc(0.9),0.5);
+    }
+    const startYL2=-(Math.ceil(w*slope/(dy30*4))+1)*dy30*4;
+    for(let y=startYL2;y<h+dy30*8;y+=dy30*4){
+      extLine(0,y,cosA*100,y-sinA*100,lc(1.8),0.8);
+      extLine(w,y,w-cosA*100,y-sinA*100,lc(1.8),0.8);
+    }
+    const startX2=startX0-(startX0%(dx*4));
+    for(let x=startX2;x<w+dx*4;x+=dx*4) line(Math.round(x),0,Math.round(x),h,lc(1.8),0.7);
+    gx.fillStyle=ac(3);gx.font='bold 10px Jost,sans-serif';gx.textBaseline='bottom';
+    gx.fillText('ISOMETRIC  30°',10,h-10);
+
+  }else if(curGrid==='grid'){
+    const step=Math.max(16,Math.round(w/30));
+    gx.setLineDash([]);
+    for(let x=0;x<=w;x+=step){
+      const maj=(Math.round(x/step)%4===0);
+      line(x,0,x,h,maj?lc(1.6):lc(0.7),maj?0.7:0.35);
+    }
+    for(let y=0;y<=h;y+=step){
+      const maj=(Math.round(y/step)%4===0);
+      line(0,y,w,y,maj?lc(1.6):lc(0.7),maj?0.7:0.35);
+    }
+    gx.fillStyle=lc(1.4);gx.font='8px Jost,sans-serif';gx.textBaseline='top';
+    for(let x=step*4;x<w;x+=step*4) gx.fillText(x+'px',x+2,2);
+    for(let y=step*4;y<h;y+=step*4) gx.fillText(y+'px',2,y+2);
+  }
+}
+
+/* ═══ TRACE TEMPLATES ═══ */
+var TMPLS={
+  room:{
+    grid:'1pp',
+    steps:[
+      '1 — The Vanishing Point (VP) is at the horizon centre. Horizontal lines point to VP.',
+      '2 — Draw a rectangle for the back wall. This is your far wall.',
+      '3 — From each corner of the back wall, draw lines TO the VP to form floor/ceiling edges.',
+      '4 — Add a door on the back wall. Draw lines from its top corners to VP.',
+      '5 — Add a window on one side wall, using the receding lines as guide rails.',
+      '6 — Add floor tile lines — spaced closer together as they approach VP.',
+      '✓ Done! A 1-point interior is a common NATA prompt. Save your work.'
+    ],
+    draw:function(dc,c){
+      var w=dc.width,h=dc.height,vx=w/2,vy=h*0.42;
+      c.save();c.strokeStyle='rgba(141,168,140,0.3)';c.lineWidth=1.2;c.setLineDash([6,5]);
+      var bL=w*0.27,bR=w*0.73,bT=h*0.17,bB=h*0.80;
+      c.strokeRect(bL,bT,bR-bL,bB-bT);
+      [[bL,bT],[bR,bT],[bL,bB],[bR,bB]].forEach(function(pt){
+        c.beginPath();c.moveTo(pt[0],pt[1]);c.lineTo(vx,vy);c.stroke();
+      });
+      [[bL,bT,0,0],[bR,bT,w,0],[bL,bB,0,h],[bR,bB,w,h]].forEach(function(l){
+        c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke();
+      });
+      var dL=w*0.43,dR=w*0.52,dT=bB-(bB-bT)*0.62,dB=bB;
+      c.strokeRect(dL,dT,dR-dL,dB-dT);
+      for(var i=1;i<7;i++){
+        var ty=bB-(i/7)*(bB-vy)*0.9,tx1=bL+(vx-bL)*(i/7)*0.6,tx2=bR-(bR-vx)*(i/7)*0.6;
+        c.beginPath();c.moveTo(tx1,ty);c.lineTo(tx2,ty);c.stroke();
+      }
+      c.setLineDash([]);
+      c.fillStyle='rgba(141,168,140,0.5)';c.font='italic 12px Cormorant Garamond,Georgia,serif';
+      c.fillText('trace over me in a lighter colour',w*0.26,h*0.93);
+      c.restore();
+    }
+  },
+  building:{
+    grid:'2pp',
+    steps:[
+      '1 — Two vanishing points on the horizon. ALL horizontal lines go to VPL or VPR.',
+      '2 — Draw a vertical line near centre — this is the front corner edge.',
+      '3 — From the top of the corner: draw lines to VPL (left) and VPR (right).',
+      '4 — From the bottom of the corner: same lines to VPL and VPR.',
+      '5 — Add two more vertical lines — one left, one right — to define building width.',
+      '6 — Add windows on each face. Top/bottom edges converge to the same VP.',
+      '7 — Shade one face slightly darker than the other.',
+      '✓ 2-point perspective exterior. Practice until it feels instinctive.'
+    ],
+    draw:function(dc,c){
+      var w=dc.width,h=dc.height,vpY=h*0.4,vpL=w*(-0.1),vpR=w*1.1;
+      var cX=w*0.47,cT=h*0.10,cB=h*0.84;
+      c.save();c.strokeStyle='rgba(141,168,140,0.3)';c.lineWidth=1.2;c.setLineDash([6,5]);
+      c.beginPath();c.moveTo(cX,cT);c.lineTo(cX,cB);c.stroke();
+      [[cX,cT,vpL,vpY],[cX,cT,vpR,vpY],[cX,cB,vpL,vpY],[cX,cB,vpR,vpY]].forEach(function(l){
+        c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke();
+      });
+      var lX=w*0.24,rX=w*0.74;
+      var lT=vpY+(lX-vpL)*(cT-vpY)/(cX-vpL),lB=vpY+(lX-vpL)*(cB-vpY)/(cX-vpL);
+      var rT=vpY+(rX-vpR)*(cT-vpY)/(cX-vpR),rB=vpY+(rX-vpR)*(cB-vpY)/(cX-vpR);
+      c.beginPath();c.moveTo(lX,lT);c.lineTo(lX,lB);c.stroke();
+      c.beginPath();c.moveTo(rX,rT);c.lineTo(rX,rB);c.stroke();
+      for(var i=0;i<2;i++){
+        var wX=lX+(cX-lX)*(0.3+i*0.3);
+        var wT2=lT+(lB-lT)*0.2,wB2=lT+(lB-lT)*0.55;
+        c.strokeRect(wX-10,wT2,20,wB2-wT2);
+      }
+      c.setLineDash([]);
+      c.fillStyle='rgba(141,168,140,0.5)';c.font='italic 12px Cormorant Garamond,Georgia,serif';
+      c.fillText('trace over me in a lighter colour',w*0.26,h*0.93);
+      c.restore();
+    }
+  },
+  isobox:{
+    grid:'iso',
+    steps:[
+      '1 — Isometric drawing uses only vertical lines and 30-degree diagonals.',
+      '2 — Press L for the line tool. Draw a vertical line at the canvas centre.',
+      '3 — From the top, draw two 30-degree lines — left and right.',
+      '4 — Close the top face with a connecting horizontal-isometric line.',
+      '5 — Drop vertical lines from both far ends down.',
+      '6 — Close the bottom with two 30-degree lines mirroring step 3.',
+      '7 — Shade: top face lightest, one vertical medium, the other darkest.',
+      '✓ Isometric mass studies are a key NATA drawing skill.'
+    ],
+    draw:function(dc,c){
+      var w=dc.width,h=dc.height;
+      var ang=30*Math.PI/180,bW=w*0.28,bH=h*0.38,bD=w*0.20;
+      var ox=w*0.50,oy=h*0.68;
+      c.save();c.strokeStyle='rgba(141,168,140,0.3)';c.lineWidth=1.2;c.setLineDash([6,5]);
+      c.strokeRect(ox-bW/2,oy-bH,bW,bH);
+      var tl=[ox-bW/2,oy-bH],tr=[ox+bW/2,oy-bH];
+      var trr=[ox+bW/2+bD*Math.cos(ang),oy-bH-bD*Math.sin(ang)];
+      var tll=[ox-bW/2+bD*Math.cos(ang),oy-bH-bD*Math.sin(ang)];
+      [[tl,tll],[tr,trr],[tll,trr]].forEach(function(pair){
+        c.beginPath();c.moveTo(pair[0][0],pair[0][1]);c.lineTo(pair[1][0],pair[1][1]);c.stroke();
+      });
+      c.beginPath();c.moveTo(tr[0],tr[1]);c.lineTo(tr[0],oy);c.stroke();
+      c.beginPath();c.moveTo(trr[0],trr[1]);c.lineTo(trr[0],oy-bD*Math.sin(ang));c.stroke();
+      c.beginPath();c.moveTo(tr[0],oy);c.lineTo(trr[0],oy-bD*Math.sin(ang));c.stroke();
+      c.setLineDash([]);
+      c.fillStyle='rgba(141,168,140,0.5)';c.font='italic 12px Cormorant Garamond,Georgia,serif';
+      c.fillText('trace over me in a lighter colour',w*0.26,h*0.93);
+      c.restore();
+    }
+  },
+  arch:{
+    grid:'1pp',
+    steps:[
+      '1 — A barrel-vaulted corridor in 1-point perspective. Vanishing Point (VP) is at the horizon centre.',
+      '2 — Draw the front arch opening: two vertical side walls, then a semicircle connecting their tops.',
+      '3 — From each base corner of the arch, draw lines to VP — these are the corridor floor edges.',
+      '4 — From the arch springlines (where the arc meets the walls), draw lines to VP — these define the wall tops.',
+      '5 — Draw a second, smaller arch further back, centred on VP. This creates the sense of tunnel depth.',
+      '6 — Add floor tile lines — horizontal bands getting narrower and closer as they approach VP.',
+      '7 — Shade: arch barrel darkest at the edges, gradually lighter toward the crown. Use Charcoal at very low opacity.',
+      '✓ Arched corridors test both perspective understanding and observation-based shading.'
+    ],
+    draw:function(dc,c){
+      var w=dc.width,h=dc.height,vpX=w/2,vpY=h*0.42;
+      var aL=w*0.27,aR=w*0.73,aBot=h*0.84;
+      var aRad=(aR-aL)/2,aCY=h*0.28+aRad;
+      c.save();c.strokeStyle='rgba(141,168,140,0.3)';c.lineWidth=1.2;c.setLineDash([6,5]);
+      c.beginPath();c.moveTo(aL,aBot);c.lineTo(aL,aCY);c.stroke();
+      c.beginPath();c.moveTo(aR,aBot);c.lineTo(aR,aCY);c.stroke();
+      c.beginPath();c.arc((aL+aR)/2,aCY,aRad,Math.PI,0);c.stroke();
+      [[aL,aBot,vpX,vpY],[aR,aBot,vpX,vpY],[aL,aCY,vpX,vpY],[aR,aCY,vpX,vpY]].forEach(function(l){
+        c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke();
+      });
+      var bs=0.32,bCY=vpY+(aCY-vpY)*0.1;
+      c.beginPath();c.moveTo(vpX-aRad*bs,vpY+(aBot-vpY)*0.06);c.lineTo(vpX-aRad*bs,bCY);c.stroke();
+      c.beginPath();c.moveTo(vpX+aRad*bs,vpY+(aBot-vpY)*0.06);c.lineTo(vpX+aRad*bs,bCY);c.stroke();
+      c.beginPath();c.arc(vpX,bCY,aRad*bs,Math.PI,0);c.stroke();
+      for(var i=1;i<7;i++){
+        var ty=aBot-(i/7)*(aBot-vpY)*0.9;
+        var tx1=aL+(vpX-aL)*(i/7)*0.5,tx2=aR-(aR-vpX)*(i/7)*0.5;
+        c.beginPath();c.moveTo(tx1,ty);c.lineTo(tx2,ty);c.stroke();
+      }
+      c.setLineDash([]);
+      c.fillStyle='rgba(141,168,140,0.5)';c.font='italic 12px Cormorant Garamond,Georgia,serif';
+      c.fillText('trace over me in a lighter colour',w*0.26,h*0.93);
+      c.restore();
+    }
+  }
+};
+
+/* ═══ UPDATE GUIDED BAR ═══ */
+function updGbar(){
+  if(!activeTmpl)return;
+  var steps=TMPLS[activeTmpl].steps;
+  var gbS=document.getElementById('gbStep');
+  var gbT=document.getElementById('gbText');
+  var gbPv=document.getElementById('gbPrev');
+  var gbNx=document.getElementById('gbNext');
+  var gbPr=document.getElementById('gbProg');
+  if(gbS)gbS.textContent='Step '+(guidedIdx+1)+' of '+steps.length;
+  if(gbT)gbT.textContent=steps[guidedIdx];
+  if(gbPr)gbPr.textContent=(guidedIdx+1)+' / '+steps.length;
+  if(gbPv)gbPv.disabled=(guidedIdx===0);
+  if(gbNx){gbNx.disabled=(guidedIdx>=steps.length-1);gbNx.textContent=guidedIdx>=steps.length-1?'Done':'Next';}
+}
+
+/* ═══ PUBLIC API ═══ */
+
+window.dSetTool=function(t){
+  tool=t;
+  document.querySelectorAll('.pro-tool').forEach(function(b){b.classList.remove('active');});
+  var el=document.getElementById('st-'+t);if(el)el.classList.add('active');
+  var stT=document.getElementById('stTool');
+  if(stT)stT.textContent=t.charAt(0).toUpperCase()+t.slice(1);
+};
+
+window.dSetColor=function(c2,el){
+  color=c2;
+  document.querySelectorAll('.pro-swatch').forEach(function(s){s.classList.remove('active');});
+  if(el)el.classList.add('active');
+  var cp=document.getElementById('colPickNew');if(cp&&c2.length===7)cp.value=c2;
+  var ch=document.getElementById('colorHex');if(ch)ch.textContent=c2;
+  if(tool==='eraser')window.dSetTool('pencil');
+};
+
+window.dSetGrid=function(type,btn){
+  curGrid=type;
+  document.querySelectorAll('.pro-pill').forEach(function(b){b.classList.remove('active');});
+  if(btn)btn.classList.add('active');
+  drawGrid();
+  var stG=document.getElementById('stGrid');
+  if(stG)stG.textContent=type==='none'?'No Grid':type==='1pp'?'1-Point':type==='2pp'?'2-Point':type==='iso'?'Isometric':'Flat Grid';
+};
+
+window.updateSize=function(v){
+  sz=parseInt(v);
+  var el=document.getElementById('sizeVal');if(el)el.textContent=sz;
+  var r=document.getElementById('brushSize');if(r)r.value=sz;
+};
+
+window.updateOpacity=function(v){
+  op=parseInt(v)/100;
+  var el=document.getElementById('opacVal');if(el)el.textContent=v+'%';
+};
+
+window.updateGridOp=function(v){
+  ga=parseInt(v)/100;
+  var el=document.getElementById('gridOpVal');if(el)el.textContent=v+'%';
+  drawGrid();
+};
+
+window.undoDraw=function(){
+  if(hist.length>1){
+    redos.push(hist.pop());
+    var img=new Image();img.src=hist[hist.length-1];
+    img.onload=function(){cx.clearRect(0,0,DC.width,DC.height);cx.drawImage(img,0,0);};
+  }
+};
+
+window.redoDraw=function(){
+  if(redos.length){
+    var s=redos.pop();hist.push(s);
+    var img=new Image();img.src=s;
+    img.onload=function(){cx.clearRect(0,0,DC.width,DC.height);cx.drawImage(img,0,0);};
+  }
+};
+
+window.clearCanvas=function(){
+  doSnap();
+  cx.fillStyle='#161a16';cx.fillRect(0,0,DC.width,DC.height);
+  if(activeTmpl&&TMPLS[activeTmpl]){TMPLS[activeTmpl].draw(DC,cx);doSnap();}
+};
+
+window.saveDrawing=function(){
+  var tmp=document.createElement('canvas');
+  tmp.width=DC.width;tmp.height=DC.height;
+  var tc=tmp.getContext('2d');
+  tc.drawImage(DC,0,0);tc.drawImage(GC,0,0);
+  var a=document.createElement('a');
+  a.download='rayarch-studio.png';a.href=tmp.toDataURL('image/png');a.click();
+};
+
+window.loadTmpl=function(key){
+  if(!key){
+    activeTmpl=null;
+    cx.fillStyle='#161a16';cx.fillRect(0,0,DC.width,DC.height);
+    doSnap();
+    var gb=document.getElementById('guidedBar');if(gb)gb.classList.remove('show');
+    document.querySelectorAll('.tcard2').forEach(function(b){b.classList.remove('on');});
+    return;
+  }
+  var tmpl=TMPLS[key];if(!tmpl)return;
+  activeTmpl=key;guidedIdx=0;
+  // Set matching grid
+  window.dSetGrid(tmpl.grid,document.getElementById('gc-'+tmpl.grid));
+  // Clear + draw ghost template
+  cx.fillStyle='#161a16';cx.fillRect(0,0,DC.width,DC.height);
+  tmpl.draw(DC,cx);doSnap();
+  // Highlight card
+  document.querySelectorAll('.tcard2').forEach(function(b){b.classList.remove('on');});
+  var card=document.getElementById('tc-'+key);if(card)card.classList.add('on');
+  // Show guided bar
+  updGbar();
+  var gb=document.getElementById('guidedBar');if(gb)gb.classList.add('show');
+  // Enable guided nav
+  var gbNx=document.getElementById('gbNext');if(gbNx)gbNx.disabled=false;
+};
+
+window.guidedStep=function(dir){
+  if(!activeTmpl)return;
+  var steps=TMPLS[activeTmpl].steps;
+  guidedIdx=Math.max(0,Math.min(steps.length-1,guidedIdx+dir));
+  updGbar();
+};
+
+})(); // end IIFE
+</script>
+</body>
+</html>
